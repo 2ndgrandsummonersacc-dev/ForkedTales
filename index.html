@@ -34,7 +34,6 @@
             line-height: 1.8;
         }
 
-        /* Subtle paper texture overlay */
         body::before {
             content: '';
             position: fixed;
@@ -47,7 +46,6 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
         }
 
-        /* Header */
         header {
             padding: 2rem;
             text-align: center;
@@ -65,6 +63,8 @@
             align-items: center;
             justify-content: center;
             gap: 0.75rem;
+            cursor: pointer;
+            text-decoration: none;
         }
 
         .logo-icon {
@@ -83,14 +83,226 @@
             margin-top: 0.5rem;
         }
 
-        /* Main content area */
         main {
-            max-width: 750px;
+            max-width: 1000px;
             margin: 0 auto;
             padding: 3rem 2rem 6rem;
         }
 
-        /* Story header */
+        .home-hero {
+            text-align: center;
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--cream-dark);
+            margin-bottom: 3rem;
+        }
+
+        .home-hero h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .home-hero p {
+            font-size: 1.3rem;
+            color: var(--ink-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ink-light);
+            white-space: nowrap;
+        }
+
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--cream-dark);
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .story-card {
+            background: white;
+            border: 1px solid var(--cream-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 8px 30px var(--shadow);
+            transform: translateY(-4px);
+        }
+
+        .story-card-cover {
+            height: 180px;
+            background: linear-gradient(135deg, var(--ink) 0%, var(--ink-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-card-cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+
+        .story-card-cover .cover-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            stroke: var(--gold);
+            opacity: 0.6;
+        }
+
+        .story-card-cover.lighthouse {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        }
+
+        .story-card-cover.forest {
+            background: linear-gradient(135deg, #1a3c34 0%, #2d5a4a 50%, #3d7a5f 100%);
+        }
+
+        .story-card-cover.city {
+            background: linear-gradient(135deg, #2c2c54 0%, #474787 50%, #706fd3 100%);
+        }
+
+        .story-card-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-card-genre {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .story-card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .story-card-excerpt {
+            font-size: 1rem;
+            color: var(--ink-light);
+            line-height: 1.6;
+            flex: 1;
+            margin-bottom: 1rem;
+        }
+
+        .story-card-meta {
+            display: flex;
+            gap: 1rem;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            color: var(--ink-light);
+            padding-top: 1rem;
+            border-top: 1px solid var(--cream-dark);
+        }
+
+        .story-card-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .story-card-meta svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .story-card.create-new {
+            border: 2px dashed var(--cream-dark);
+            background: transparent;
+        }
+
+        .story-card.create-new:hover {
+            border-color: var(--accent);
+            background: white;
+        }
+
+        .story-card.create-new .story-card-cover {
+            background: var(--cream-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .story-card.create-new .story-card-cover::before {
+            display: none;
+        }
+
+        .story-card.create-new .cover-icon {
+            position: static;
+            transform: none;
+            stroke: var(--ink-light);
+            opacity: 0.4;
+            transition: all 0.3s ease;
+        }
+
+        .story-card.create-new:hover .cover-icon {
+            stroke: var(--accent);
+            opacity: 1;
+        }
+
+        .story-card.create-new .story-card-body {
+            text-align: center;
+            justify-content: center;
+        }
+
+        .story-card.create-new .story-card-title {
+            color: var(--ink-light);
+        }
+
+        .story-card.create-new:hover .story-card-title {
+            color: var(--accent);
+        }
+
+        .reader-container {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
         .story-header {
             text-align: center;
             margin-bottom: 3rem;
@@ -112,7 +324,6 @@
             color: var(--ink-light);
         }
 
-        /* Chapter navigation breadcrumb */
         .chapter-path {
             display: flex;
             align-items: center;
@@ -150,7 +361,6 @@
             font-weight: 500;
         }
 
-        /* Chapter content */
         .chapter {
             animation: fadeIn 0.5s ease;
         }
@@ -207,7 +417,6 @@
             font-weight: 600;
         }
 
-        /* Branch selection */
         .branches {
             margin-top: 4rem;
             padding-top: 2rem;
@@ -323,7 +532,6 @@
             height: 14px;
         }
 
-        /* End of story */
         .story-end {
             text-align: center;
             margin-top: 4rem;
@@ -351,7 +559,6 @@
             color: var(--ink-light);
         }
 
-        /* Add chapter button */
         .add-chapter-btn {
             display: flex;
             align-items: center;
@@ -382,10 +589,17 @@
             height: 18px;
         }
 
-        /* Responsive */
         @media (max-width: 600px) {
             .logo {
                 font-size: 1.8rem;
+            }
+
+            .home-hero h1 {
+                font-size: 2rem;
+            }
+
+            .home-hero p {
+                font-size: 1.1rem;
             }
 
             .story-title {
@@ -399,37 +613,46 @@
             main {
                 padding: 2rem 1.25rem 4rem;
             }
+
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <header>
-        <div class="logo">
+        <a class="logo" onclick="navigateTo('home')">
             <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
                 <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
                 <path d="M8 7h8M8 11h8M8 15h4"/>
             </svg>
             Forked Tales
-        </div>
-        <p class="tagline">Stories that branch, worlds that expand</p>
+        </a>
+        <p class="tagline">Worlds that expand</p>
     </header>
 
-    <main id="app">
-        <!-- Content will be rendered by JavaScript -->
-    </main>
+    <main id="app"></main>
 
     <script>
-        // Sample story data - this simulates what would come from a database
-        const storyData = {
-            title: "The Last Lighthouse Keeper",
-            author: "Community",
-            chapters: {
-                "1": {
-                    id: "1",
-                    number: 1,
-                    title: "The Storm Arrives",
-                    content: `The lighthouse had stood on Widow's Point for one hundred and thirty-seven years, and Elara had been its keeper for the last twelve. She knew every creak of its iron stairs, every whisper of wind through its gallery windows, every rhythm of its ancient Fresnel lens as it swept its beam across the churning Atlantic.
+        const storiesData = {
+            "lighthouse": {
+                id: "lighthouse",
+                title: "The Last Lighthouse Keeper",
+                author: "Community",
+                genre: "Gothic Mystery",
+                excerpt: "A storm like no other approaches Widow's Point, and with it, a ship that shouldn't exist. Keeper Elara must face an ancient choice.",
+                coverClass: "lighthouse",
+                totalChapters: 6,
+                totalBranches: 4,
+                likes: 892,
+                chapters: {
+                    "1": {
+                        id: "1",
+                        number: 1,
+                        title: "The Storm Arrives",
+                        content: `The lighthouse had stood on Widow's Point for one hundred and thirty-seven years, and Elara had been its keeper for the last twelve. She knew every creak of its iron stairs, every whisper of wind through its gallery windows, every rhythm of its ancient Fresnel lens as it swept its beam across the churning Atlantic.
 
 But she had never seen a storm like this one.
 
@@ -438,15 +661,15 @@ The barometer had dropped so fast she thought it was broken. The sky had turned 
 Elara checked the oil reserves, wound the clockwork mechanism, and tried to ignore the feeling that had settled in her chest since dawn. The feeling that something was coming. Not the storm—something in it.
 
 At precisely 7:43 PM, as she made her evening round of the gallery, she saw it. A ship. Impossibly close to the rocks, running dark, no lights at all. And it was headed straight for the point.`,
-                    branches: ["2a", "2b"],
-                    likes: 342,
-                    rating: 4.7
-                },
-                "2a": {
-                    id: "2a",
-                    number: 2,
-                    title: "The Signal",
-                    content: `Elara's hands moved before her mind caught up. She grabbed the signal lamp from its hook—the old one, the one her grandfather had used—and began flashing the universal warning. Danger. Rocks. Turn back.
+                        branches: ["2a", "2b"],
+                        likes: 342,
+                        rating: 4.7
+                    },
+                    "2a": {
+                        id: "2a",
+                        number: 2,
+                        title: "The Signal",
+                        content: `Elara's hands moved before her mind caught up. She grabbed the signal lamp from its hook—the old one, the one her grandfather had used—and began flashing the universal warning. Danger. Rocks. Turn back.
 
 The ship didn't change course.
 
@@ -459,16 +682,16 @@ They lined the deck, dozens of them, all facing the lighthouse. All facing her. 
 They were looking at the light in her hand.
 
 One of them raised an arm and pointed. Not at her—past her. Elara turned slowly, the signal lamp still clutched to her chest, and looked up at the great lens above. Something was moving inside it.`,
-                    branches: ["3aa", "3ab"],
-                    likes: 287,
-                    rating: 4.8,
-                    parent: "1"
-                },
-                "2b": {
-                    id: "2b",
-                    number: 2,
-                    title: "The Descent",
-                    content: `She had to reach them. Whatever madness drove a captain to run dark in this storm, there would be survivors when that ship hit the rocks. There were always survivors, and it was her job to save them.
+                        branches: ["3aa", "3ab"],
+                        likes: 287,
+                        rating: 4.8,
+                        parent: "1"
+                    },
+                    "2b": {
+                        id: "2b",
+                        number: 2,
+                        title: "The Descent",
+                        content: `She had to reach them. Whatever madness drove a captain to run dark in this storm, there would be survivors when that ship hit the rocks. There were always survivors, and it was her job to save them.
 
 Elara grabbed her oilskin coat from the hook by the door and descended the spiral stairs, her footsteps echoing against the iron. One hundred and eighty-seven steps to the bottom. She had counted them a thousand times. But tonight, she counted two hundred and three, and when she reached the bottom, the door was different.
 
@@ -479,16 +702,16 @@ Her hand hesitated on the latch. Through the small window, she could see the roc
 They were waiting for her.
 
 The door opened from the other side.`,
-                    branches: ["3ba"],
-                    likes: 156,
-                    rating: 4.5,
-                    parent: "1"
-                },
-                "3aa": {
-                    id: "3aa",
-                    number: 3,
-                    title: "The Keeper's Log",
-                    content: `The thing in the lens was light itself—but wrong, somehow condensed, a brightness that cast no illumination. It pulsed like a heartbeat, and with each pulse, Elara felt her own heart stutter in response.
+                        branches: ["3ba"],
+                        likes: 156,
+                        rating: 4.5,
+                        parent: "1"
+                    },
+                    "3aa": {
+                        id: "3aa",
+                        number: 3,
+                        title: "The Keeper's Log",
+                        content: `The thing in the lens was light itself—but wrong, somehow condensed, a brightness that cast no illumination. It pulsed like a heartbeat, and with each pulse, Elara felt her own heart stutter in response.
 
 She dropped the signal lamp. It clattered down the gallery stairs, its flame extinguishing, but she barely noticed. She was walking toward the lens now, her feet moving without her permission, drawn by something older than thought.
 
@@ -503,16 +726,16 @@ In handwriting she recognized as her own:
 "It comes every 137 years. You cannot stop it. You can only choose: the light, or the dark. I chose wrong. Don't make my mistake. —E.M., 1887"
 
 Her initials. Elara Mitchell.`,
-                    branches: [],
-                    likes: 198,
-                    rating: 4.9,
-                    parent: "2a"
-                },
-                "3ab": {
-                    id: "3ab",
-                    number: 3,
-                    title: "The Glass Prison",
-                    content: `Elara didn't turn around. Whatever was in the lens, whatever those sailors wanted her to see—she refused. She had been keeper here long enough to know that some things in the dark wanted to be witnessed, and witnessing gave them power.
+                        branches: [],
+                        likes: 198,
+                        rating: 4.9,
+                        parent: "2a"
+                    },
+                    "3ab": {
+                        id: "3ab",
+                        number: 3,
+                        title: "The Glass Prison",
+                        content: `Elara didn't turn around. Whatever was in the lens, whatever those sailors wanted her to see—she refused. She had been keeper here long enough to know that some things in the dark wanted to be witnessed, and witnessing gave them power.
 
 Instead, she closed her eyes and began to recite. Not a prayer—she had never been religious—but the keeper's oath, the words her grandfather had made her memorize before he would let her climb the tower alone.
 
@@ -531,16 +754,16 @@ Silence.
 When Elara opened her eyes, she was no longer in the gallery. She was inside the lens itself, surrounded by prisms of crystal twice her height, and through their facets she could see a hundred versions of the sea, a hundred different storms, a hundred ships approaching the rocks. In every one, a woman who looked like her stood in the gallery.
 
 In every one, she was making a different choice.`,
-                    branches: [],
-                    likes: 145,
-                    rating: 4.6,
-                    parent: "2a"
-                },
-                "3ba": {
-                    id: "3ba",
-                    number: 3,
-                    title: "The Welcome Party",
-                    content: `The man in the doorway wore a keeper's uniform—the old style, with brass buttons and a peaked cap. His face was weathered, kind, and utterly impossible.
+                        branches: [],
+                        likes: 145,
+                        rating: 4.6,
+                        parent: "2a"
+                    },
+                    "3ba": {
+                        id: "3ba",
+                        number: 3,
+                        title: "The Welcome Party",
+                        content: `The man in the doorway wore a keeper's uniform—the old style, with brass buttons and a peaked cap. His face was weathered, kind, and utterly impossible.
 
 "You're early," he said, sounding disappointed. "The light hasn't finished its work yet."
 
@@ -563,37 +786,71 @@ Behind her, up in the tower, the beam swept past. But it wasn't the warm amber s
 "Or you let them crash. Forty-three souls feed the light for another hundred and thirty-seven years. And you join us here, on the shore, waiting for the next keeper."
 
 The ship was almost on the rocks now. She had seconds to decide.`,
-                    branches: [],
-                    likes: 203,
-                    rating: 4.7,
-                    parent: "2b"
+                        branches: [],
+                        likes: 203,
+                        rating: 4.7,
+                        parent: "2b"
+                    }
                 }
+            },
+            "echoes": {
+                id: "echoes",
+                title: "Echoes of the Green",
+                author: "Community",
+                genre: "Fantasy",
+                excerpt: "When the ancient forest begins to sing, young botanist Maya discovers that plants have been keeping humanity's darkest secrets.",
+                coverClass: "forest",
+                totalChapters: 0,
+                totalBranches: 0,
+                likes: 0,
+                chapters: {}
+            },
+            "neon": {
+                id: "neon",
+                title: "Neon Requiem",
+                author: "Community",
+                genre: "Cyberpunk",
+                excerpt: "In a city where memories can be bought and sold, detective Kai trades away pieces of himself to solve one last case.",
+                coverClass: "city",
+                totalChapters: 0,
+                totalBranches: 0,
+                likes: 0,
+                chapters: {}
             }
         };
 
-        // Application state
-        let currentChapterId = "1";
-        let chapterPath = ["1"];
+        let currentPage = 'home';
+        let currentStoryId = null;
+        let currentChapterId = null;
+        let chapterPath = [];
 
-        // Get chapter by ID
+        function navigateTo(page, storyId = null, chapterId = null) {
+            currentPage = page;
+            currentStoryId = storyId;
+            
+            if (page === 'reader' && storyId) {
+                const story = storiesData[storyId];
+                if (story && Object.keys(story.chapters).length > 0) {
+                    currentChapterId = chapterId || "1";
+                    chapterPath = [currentChapterId];
+                }
+            }
+            
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function getChapter(id) {
-            return storyData.chapters[id];
+            if (!currentStoryId) return null;
+            return storiesData[currentStoryId].chapters[id];
         }
 
-        // Get branch rating (simulated - in real app this would calculate from best path)
-        function getBranchRating(chapterId) {
-            const chapter = getChapter(chapterId);
-            return chapter ? chapter.rating.toFixed(1) : "—";
-        }
-
-        // Get branch depth (count of chapters along best path)
         function getBranchDepth(chapterId) {
             let depth = 0;
             let current = getChapter(chapterId);
             while (current) {
                 depth++;
                 if (current.branches && current.branches.length > 0) {
-                    // Follow the most-liked branch
                     let bestBranch = current.branches[0];
                     let bestLikes = 0;
                     current.branches.forEach(branchId => {
@@ -611,13 +868,11 @@ The ship was almost on the rocks now. She had seconds to decide.`,
             return depth;
         }
 
-        // Navigate to a chapter
         function navigateToChapter(chapterId) {
             currentChapterId = chapterId;
             
-            // Update path
             const chapter = getChapter(chapterId);
-            if (chapter.parent) {
+            if (chapter && chapter.parent) {
                 const parentIndex = chapterPath.indexOf(chapter.parent);
                 if (parentIndex !== -1) {
                     chapterPath = chapterPath.slice(0, parentIndex + 1);
@@ -631,7 +886,6 @@ The ship was almost on the rocks now. She had seconds to decide.`,
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Navigate via breadcrumb
         function navigateToPathIndex(index) {
             chapterPath = chapterPath.slice(0, index + 1);
             currentChapterId = chapterPath[index];
@@ -639,12 +893,86 @@ The ship was almost on the rocks now. She had seconds to decide.`,
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // Render the current state
-        function render() {
-            const app = document.getElementById('app');
+        function renderHome() {
+            const storyCards = Object.values(storiesData).map(story => {
+                const hasContent = Object.keys(story.chapters).length > 0;
+                
+                return `
+                    <div class="story-card" onclick="${hasContent ? `navigateTo('reader', '${story.id}')` : `alert('This story is waiting for its first chapter!')`}">
+                        <div class="story-card-cover ${story.coverClass}">
+                            <svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                        <div class="story-card-body">
+                            <div class="story-card-genre">${story.genre}</div>
+                            <h3 class="story-card-title">${story.title}</h3>
+                            <p class="story-card-excerpt">${story.excerpt}</p>
+                            <div class="story-card-meta">
+                                <span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                    </svg>
+                                    ${story.totalChapters} chapters
+                                </span>
+                                <span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 3v12"/>
+                                        <path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                                        <path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+                                        <path d="M18 9a9 9 0 0 1-9 9"/>
+                                    </svg>
+                                    ${story.totalBranches} branches
+                                </span>
+                                <span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                    </svg>
+                                    ${story.likes}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <div class="home-hero">
+                    <h1>Discover Branching Stories</h1>
+                    <p>Every chapter is a crossroads. Read the path others have forged, or write your own.</p>
+                </div>
+                
+                <div class="section-header">
+                    <h2>Featured Stories</h2>
+                </div>
+                
+                <div class="stories-grid">
+                    ${storyCards}
+                    <div class="story-card create-new" onclick="alert('Story creation coming soon!')">
+                        <div class="story-card-cover">
+                            <svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                        </div>
+                        <div class="story-card-body">
+                            <h3 class="story-card-title">Start a New Story</h3>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderReader() {
+            const story = storiesData[currentStoryId];
             const chapter = getChapter(currentChapterId);
             
-            // Build breadcrumb
+            if (!chapter) {
+                return `<p>Chapter not found.</p>`;
+            }
+
             let breadcrumbHtml = '';
             chapterPath.forEach((pathChapterId, index) => {
                 const pathChapter = getChapter(pathChapterId);
@@ -661,10 +989,8 @@ The ship was almost on the rocks now. She had seconds to decide.`,
                 }
             });
 
-            // Build branches section
             let branchesHtml = '';
             if (chapter.branches && chapter.branches.length > 0) {
-                // Sort by likes to find recommended
                 const sortedBranches = [...chapter.branches].sort((a, b) => {
                     return getChapter(b).likes - getChapter(a).likes;
                 });
@@ -740,34 +1066,44 @@ The ship was almost on the rocks now. She had seconds to decide.`,
                 `;
             }
 
-            // Format chapter content with paragraphs
             const formattedContent = chapter.content
                 .split('\n\n')
                 .map(p => `<p>${p}</p>`)
                 .join('');
 
-            app.innerHTML = `
-                <div class="story-header">
-                    <h1 class="story-title">${storyData.title}</h1>
-                    <p class="story-author">by ${storyData.author}</p>
-                </div>
-                
-                <nav class="chapter-path">
-                    ${breadcrumbHtml}
-                </nav>
-                
-                <article class="chapter">
-                    <div class="chapter-number">Chapter ${chapter.number}</div>
-                    <h2 class="chapter-title">${chapter.title}</h2>
-                    <div class="chapter-content">
-                        ${formattedContent}
+            return `
+                <div class="reader-container">
+                    <div class="story-header">
+                        <h1 class="story-title">${story.title}</h1>
+                        <p class="story-author">by ${story.author}</p>
                     </div>
-                    ${branchesHtml}
-                </article>
+                    
+                    <nav class="chapter-path">
+                        ${breadcrumbHtml}
+                    </nav>
+                    
+                    <article class="chapter">
+                        <div class="chapter-number">Chapter ${chapter.number}</div>
+                        <h2 class="chapter-title">${chapter.title}</h2>
+                        <div class="chapter-content">
+                            ${formattedContent}
+                        </div>
+                        ${branchesHtml}
+                    </article>
+                </div>
             `;
         }
 
-        // Initial render
+        function render() {
+            const app = document.getElementById('app');
+            
+            if (currentPage === 'home') {
+                app.innerHTML = renderHome();
+            } else if (currentPage === 'reader') {
+                app.innerHTML = renderReader();
+            }
+        }
+
         render();
     </script>
 </body>
