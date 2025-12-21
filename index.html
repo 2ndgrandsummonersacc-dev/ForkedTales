@@ -8,1103 +8,250 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --cream: #f7f3eb;
-            --cream-dark: #ebe5d9;
-            --ink: #2a2522;
-            --ink-light: #4a4542;
-            --accent: #8b4513;
-            --accent-hover: #a0522d;
-            --gold: #c4a35a;
-            --shadow: rgba(42, 37, 34, 0.1);
-            --shadow-strong: rgba(42, 37, 34, 0.2);
-        }
-
-        body {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            background: var(--cream);
-            color: var(--ink);
-            min-height: 100vh;
-            line-height: 1.8;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            opacity: 0.03;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
-        }
-
-        header {
-            padding: 2rem;
-            text-align: center;
-            border-bottom: 1px solid var(--cream-dark);
-            background: linear-gradient(to bottom, var(--cream), transparent);
-        }
-
-        .logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.5rem;
-            font-weight: 600;
-            color: var(--ink);
-            letter-spacing: 0.05em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            stroke: var(--accent);
-        }
-
-        .tagline {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 300;
-            color: var(--ink-light);
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            margin-top: 0.5rem;
-        }
-
-        main {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 3rem 2rem 6rem;
-        }
-
-        .home-hero {
-            text-align: center;
-            padding: 4rem 0;
-            border-bottom: 1px solid var(--cream-dark);
-            margin-bottom: 3rem;
-        }
-
-        .home-hero h1 {
-            font-size: 3rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            line-height: 1.2;
-        }
-
-        .home-hero p {
-            font-size: 1.3rem;
-            color: var(--ink-light);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .section-header h2 {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--ink-light);
-            white-space: nowrap;
-        }
-
-        .section-header::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--cream-dark);
-        }
-
-        .stories-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .story-card {
-            background: white;
-            border: 1px solid var(--cream-dark);
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .story-card:hover {
-            border-color: var(--gold);
-            box-shadow: 0 8px 30px var(--shadow);
-            transform: translateY(-4px);
-        }
-
-        .story-card-cover {
-            height: 180px;
-            background: linear-gradient(135deg, var(--ink) 0%, var(--ink-light) 100%);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .story-card-cover::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
-            opacity: 0.1;
-        }
-
-        .story-card-cover .cover-icon {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 64px;
-            height: 64px;
-            stroke: var(--gold);
-            opacity: 0.6;
-        }
-
-        .story-card-cover.lighthouse {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-        }
-
-        .story-card-cover.forest {
-            background: linear-gradient(135deg, #1a3c34 0%, #2d5a4a 50%, #3d7a5f 100%);
-        }
-
-        .story-card-cover.city {
-            background: linear-gradient(135deg, #2c2c54 0%, #474787 50%, #706fd3 100%);
-        }
-
-        .story-card-body {
-            padding: 1.5rem;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .story-card-genre {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 500;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 0.5rem;
-        }
-
-        .story-card-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-            line-height: 1.3;
-        }
-
-        .story-card-excerpt {
-            font-size: 1rem;
-            color: var(--ink-light);
-            line-height: 1.6;
-            flex: 1;
-            margin-bottom: 1rem;
-        }
-
-        .story-card-meta {
-            display: flex;
-            gap: 1rem;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.75rem;
-            color: var(--ink-light);
-            padding-top: 1rem;
-            border-top: 1px solid var(--cream-dark);
-        }
-
-        .story-card-meta span {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
-
-        .story-card-meta svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .story-card.create-new {
-            border: 2px dashed var(--cream-dark);
-            background: transparent;
-        }
-
-        .story-card.create-new:hover {
-            border-color: var(--accent);
-            background: white;
-        }
-
-        .story-card.create-new .story-card-cover {
-            background: var(--cream-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .story-card.create-new .story-card-cover::before {
-            display: none;
-        }
-
-        .story-card.create-new .cover-icon {
-            position: static;
-            transform: none;
-            stroke: var(--ink-light);
-            opacity: 0.4;
-            transition: all 0.3s ease;
-        }
-
-        .story-card.create-new:hover .cover-icon {
-            stroke: var(--accent);
-            opacity: 1;
-        }
-
-        .story-card.create-new .story-card-body {
-            text-align: center;
-            justify-content: center;
-        }
-
-        .story-card.create-new .story-card-title {
-            color: var(--ink-light);
-        }
-
-        .story-card.create-new:hover .story-card-title {
-            color: var(--accent);
-        }
-
-        .reader-container {
-            max-width: 750px;
-            margin: 0 auto;
-        }
-
-        .story-header {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--cream-dark);
-        }
-
-        .story-title {
-            font-size: 2.8rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            line-height: 1.2;
-        }
-
-        .story-author {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 400;
-            color: var(--ink-light);
-        }
-
-        .chapter-path {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.8rem;
-            color: var(--ink-light);
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .chapter-path button {
-            background: none;
-            border: none;
-            font-family: inherit;
-            font-size: inherit;
-            color: var(--accent);
-            cursor: pointer;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .chapter-path button:hover {
-            background: var(--cream-dark);
-            color: var(--accent-hover);
-        }
-
-        .chapter-path .separator {
-            color: var(--gold);
-        }
-
-        .chapter-path .current {
-            color: var(--ink);
-            font-weight: 500;
-        }
-
-        .chapter {
-            animation: fadeIn 0.5s ease;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .chapter-number {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 0.75rem;
-        }
-
-        .chapter-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 2rem;
-            line-height: 1.3;
-        }
-
-        .chapter-content {
-            font-size: 1.25rem;
-            text-align: justify;
-            hyphens: auto;
-        }
-
-        .chapter-content p {
-            margin-bottom: 1.5rem;
-            text-indent: 2rem;
-        }
-
-        .chapter-content p:first-of-type {
-            text-indent: 0;
-        }
-
-        .chapter-content p:first-of-type::first-letter {
-            font-size: 4rem;
-            float: left;
-            line-height: 1;
-            padding-right: 0.75rem;
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .branches {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--cream-dark);
-        }
-
-        .branches-header {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--ink-light);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .branches-header::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: var(--cream-dark);
-        }
-
-        .branch-options {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .branch-card {
-            background: white;
-            border: 1px solid var(--cream-dark);
-            border-radius: 8px;
-            padding: 1.5rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .branch-card::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 4px;
-            background: var(--gold);
-            transform: scaleY(0);
-            transition: transform 0.3s ease;
-        }
-
-        .branch-card:hover {
-            border-color: var(--gold);
-            box-shadow: 0 4px 20px var(--shadow);
-            transform: translateX(4px);
-        }
-
-        .branch-card:hover::before {
-            transform: scaleY(1);
-        }
-
-        .branch-card.recommended {
-            border-color: var(--gold);
-        }
-
-        .branch-card.recommended::after {
-            content: '★ Most Popular';
-            position: absolute;
-            top: 0.75rem;
-            right: 0.75rem;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.65rem;
-            font-weight: 500;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--gold);
-        }
-
-        .branch-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .branch-preview {
-            font-size: 1rem;
-            color: var(--ink-light);
-            font-style: italic;
-            line-height: 1.6;
-        }
-
-        .branch-meta {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 1rem;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.75rem;
-            color: var(--ink-light);
-        }
-
-        .branch-meta span {
-            display: flex;
-            align-items: center;
-            gap: 0.35rem;
-        }
-
-        .branch-meta svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .story-end {
-            text-align: center;
-            margin-top: 4rem;
-            padding: 3rem;
-            background: white;
-            border-radius: 8px;
-            border: 1px solid var(--cream-dark);
-        }
-
-        .story-end-icon {
-            width: 48px;
-            height: 48px;
-            stroke: var(--gold);
-            margin-bottom: 1rem;
-        }
-
-        .story-end h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .story-end p {
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.9rem;
-            color: var(--ink-light);
-        }
-
-        .add-chapter-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-            width: 100%;
-            padding: 1rem;
-            margin-top: 1rem;
-            background: transparent;
-            border: 2px dashed var(--cream-dark);
-            border-radius: 8px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: var(--ink-light);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .add-chapter-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-            background: white;
-        }
-
-        .add-chapter-btn svg {
-            width: 18px;
-            height: 18px;
-        }
-
-        @media (max-width: 600px) {
-            .logo {
-                font-size: 1.8rem;
-            }
-
-            .home-hero h1 {
-                font-size: 2rem;
-            }
-
-            .home-hero p {
-                font-size: 1.1rem;
-            }
-
-            .story-title {
-                font-size: 2rem;
-            }
-
-            .chapter-content {
-                font-size: 1.1rem;
-            }
-
-            main {
-                padding: 2rem 1.25rem 4rem;
-            }
-
-            .stories-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{--cream:#f7f3eb;--cream-dark:#ebe5d9;--ink:#2a2522;--ink-light:#4a4542;--accent:#8b4513;--accent-hover:#a0522d;--gold:#c4a35a;--shadow:rgba(42,37,34,0.1);--error:#c0392b}
+        body{font-family:'Cormorant Garamond',Georgia,serif;background:var(--cream);color:var(--ink);min-height:100vh;line-height:1.8}
+        header{padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--cream-dark)}
+        .header-left{display:flex;flex-direction:column}
+        .logo{font-size:2rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:0.6rem;cursor:pointer;text-decoration:none}
+        .logo-icon{width:32px;height:32px;stroke:var(--accent)}
+        .tagline{font-family:'Outfit',sans-serif;font-size:0.75rem;color:var(--ink-light);letter-spacing:0.2em;text-transform:uppercase;margin-top:0.25rem;margin-left:2.6rem}
+        .header-right{display:flex;align-items:center;gap:1rem}
+        .user-info{font-family:'Outfit',sans-serif;font-size:0.85rem;color:var(--ink-light)}
+        .btn{font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:500;padding:0.6rem 1.2rem;border-radius:6px;cursor:pointer;transition:all 0.2s;border:none}
+        .btn-primary{background:var(--accent);color:white}
+        .btn-primary:hover{background:var(--accent-hover)}
+        .btn-secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+        .btn-secondary:hover{background:var(--accent);color:white}
+        .btn-ghost{background:transparent;color:var(--ink-light)}
+        .btn-ghost:hover{color:var(--ink);background:var(--cream-dark)}
+        main{max-width:1000px;margin:0 auto;padding:3rem 2rem 6rem}
+        .modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;justify-content:center;align-items:center}
+        .modal-overlay.active{display:flex}
+        .modal{background:white;border-radius:12px;padding:2.5rem;max-width:450px;width:90%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+        .modal h2{font-size:1.8rem;margin-bottom:0.5rem}
+        .modal-subtitle{font-family:'Outfit',sans-serif;font-size:0.9rem;color:var(--ink-light);margin-bottom:2rem}
+        .form-group{margin-bottom:1.5rem}
+        .form-group label{display:block;font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-light);margin-bottom:0.5rem}
+        .form-group input,.form-group textarea,.form-group select{width:100%;padding:0.9rem 1rem;font-family:'Cormorant Garamond',serif;font-size:1.1rem;border:1px solid var(--cream-dark);border-radius:6px;background:var(--cream);color:var(--ink)}
+        .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--gold)}
+        .form-group textarea{min-height:200px;resize:vertical;line-height:1.7}
+        .form-error{font-family:'Outfit',sans-serif;font-size:0.8rem;color:var(--error);margin-top:0.5rem}
+        .form-actions{display:flex;gap:1rem;margin-top:2rem}
+        .form-actions .btn{flex:1}
+        .auth-switch{text-align:center;margin-top:1.5rem;font-family:'Outfit',sans-serif;font-size:0.85rem;color:var(--ink-light)}
+        .auth-switch a{color:var(--accent);cursor:pointer}
+        .home-hero{text-align:center;padding:4rem 0;border-bottom:1px solid var(--cream-dark);margin-bottom:3rem}
+        .home-hero h1{font-size:3rem;font-weight:600;margin-bottom:1rem}
+        .home-hero p{font-size:1.3rem;color:var(--ink-light);max-width:600px;margin:0 auto}
+        .section-header{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+        .section-header h2{font-family:'Outfit',sans-serif;font-size:0.8rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-light)}
+        .section-header::after{content:'';flex:1;height:1px;background:var(--cream-dark)}
+        .stories-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+        .story-card{background:white;border:1px solid var(--cream-dark);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.3s;display:flex;flex-direction:column}
+        .story-card:hover{border-color:var(--gold);box-shadow:0 8px 30px var(--shadow);transform:translateY(-4px)}
+        .story-card-cover{height:160px;background:linear-gradient(135deg,var(--ink) 0%,var(--ink-light) 100%);position:relative;display:flex;align-items:center;justify-content:center}
+        .story-card-cover .cover-icon{width:48px;height:48px;stroke:var(--gold);opacity:0.5}
+        .story-card-body{padding:1.25rem;flex:1;display:flex;flex-direction:column}
+        .story-card-genre{font-family:'Outfit',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem}
+        .story-card-title{font-size:1.3rem;font-weight:600;margin-bottom:0.5rem}
+        .story-card-excerpt{font-size:0.95rem;color:var(--ink-light);flex:1;margin-bottom:0.75rem}
+        .story-card-meta{display:flex;gap:1rem;font-family:'Outfit',sans-serif;font-size:0.7rem;color:var(--ink-light);padding-top:0.75rem;border-top:1px solid var(--cream-dark)}
+        .story-card-meta span{display:flex;align-items:center;gap:0.3rem}
+        .story-card-meta svg{width:12px;height:12px}
+        .story-card.create-new{border:2px dashed var(--cream-dark);background:transparent}
+        .story-card.create-new:hover{border-color:var(--accent);background:white}
+        .story-card.create-new .story-card-cover{background:var(--cream-dark)}
+        .story-card.create-new .cover-icon{stroke:var(--ink-light);opacity:0.4}
+        .story-card.create-new:hover .cover-icon{stroke:var(--accent);opacity:1}
+        .story-card.create-new .story-card-body{text-align:center;justify-content:center}
+        .story-card.create-new .story-card-title{color:var(--ink-light)}
+        .story-card.create-new:hover .story-card-title{color:var(--accent)}
+        .reader-container{max-width:750px;margin:0 auto}
+        .story-header{text-align:center;margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--cream-dark)}
+        .story-title{font-size:2.8rem;font-weight:600;margin-bottom:0.5rem}
+        .story-author{font-family:'Outfit',sans-serif;font-size:0.9rem;color:var(--ink-light)}
+        .chapter-path{display:flex;align-items:center;gap:0.5rem;font-family:'Outfit',sans-serif;font-size:0.8rem;color:var(--ink-light);margin-bottom:2rem;flex-wrap:wrap}
+        .chapter-path button{background:none;border:none;font-family:inherit;font-size:inherit;color:var(--accent);cursor:pointer;padding:0.25rem 0.5rem;border-radius:4px}
+        .chapter-path button:hover{background:var(--cream-dark)}
+        .chapter-path .separator{color:var(--gold)}
+        .chapter-path .current{color:var(--ink);font-weight:500}
+        .chapter{animation:fadeIn 0.5s ease}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        .chapter-number{font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem}
+        .chapter-title{font-size:1.8rem;font-weight:600;margin-bottom:0.5rem}
+        .chapter-author{font-family:'Outfit',sans-serif;font-size:0.8rem;color:var(--ink-light);margin-bottom:2rem}
+        .chapter-content{font-size:1.25rem;text-align:justify}
+        .chapter-content p{margin-bottom:1.5rem;text-indent:2rem}
+        .chapter-content p:first-of-type{text-indent:0}
+        .chapter-content p:first-of-type::first-letter{font-size:4rem;float:left;line-height:1;padding-right:0.75rem;color:var(--accent);font-weight:600}
+        .branches{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--cream-dark)}
+        .branches-header{font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--ink-light);margin-bottom:1.5rem;display:flex;align-items:center;gap:1rem}
+        .branches-header::after{content:'';flex:1;height:1px;background:var(--cream-dark)}
+        .branch-options{display:flex;flex-direction:column;gap:1rem}
+        .branch-card{background:white;border:1px solid var(--cream-dark);border-radius:8px;padding:1.5rem;cursor:pointer;transition:all 0.3s;position:relative}
+        .branch-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);transform:scaleY(0);transition:transform 0.3s}
+        .branch-card:hover{border-color:var(--gold);box-shadow:0 4px 20px var(--shadow);transform:translateX(4px)}
+        .branch-card:hover::before{transform:scaleY(1)}
+        .branch-card.recommended{border-color:var(--gold)}
+        .branch-card.recommended::after{content:'★ Most Popular';position:absolute;top:0.75rem;right:0.75rem;font-family:'Outfit',sans-serif;font-size:0.65rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold)}
+        .branch-title{font-size:1.2rem;font-weight:600;margin-bottom:0.5rem}
+        .branch-preview{font-size:1rem;color:var(--ink-light);font-style:italic}
+        .branch-meta{display:flex;gap:1.5rem;margin-top:1rem;font-family:'Outfit',sans-serif;font-size:0.75rem;color:var(--ink-light)}
+        .branch-meta span{display:flex;align-items:center;gap:0.35rem}
+        .branch-meta svg{width:14px;height:14px}
+        .story-end{text-align:center;margin-top:4rem;padding:3rem;background:white;border-radius:8px;border:1px solid var(--cream-dark)}
+        .story-end-icon{width:48px;height:48px;stroke:var(--gold);margin-bottom:1rem}
+        .story-end h3{font-size:1.5rem;margin-bottom:0.5rem}
+        .story-end p{font-family:'Outfit',sans-serif;font-size:0.9rem;color:var(--ink-light)}
+        .add-chapter-btn{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:1rem;margin-top:1rem;background:transparent;border:2px dashed var(--cream-dark);border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:500;color:var(--ink-light);cursor:pointer;transition:all 0.3s}
+        .add-chapter-btn:hover{border-color:var(--accent);color:var(--accent);background:white}
+        .add-chapter-btn svg{width:18px;height:18px}
+        .loading{text-align:center;padding:4rem;font-family:'Outfit',sans-serif;color:var(--ink-light)}
+        .empty-state{text-align:center;padding:4rem 2rem;color:var(--ink-light)}
+        .empty-state h3{font-size:1.5rem;color:var(--ink);margin-bottom:0.5rem}
+        .empty-state p{font-family:'Outfit',sans-serif;font-size:0.95rem}
+        @media(max-width:600px){header{flex-direction:column;gap:1rem;text-align:center}.tagline{margin-left:0}.logo{font-size:1.6rem}.home-hero h1{font-size:2rem}.story-title{font-size:2rem}.chapter-content{font-size:1.1rem}main{padding:2rem 1.25rem 4rem}.stories-grid{grid-template-columns:1fr}.modal{padding:1.5rem}}
     </style>
 </head>
 <body>
     <header>
-        <a class="logo" onclick="navigateTo('home')">
-            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                <path d="M8 7h8M8 11h8M8 15h4"/>
-            </svg>
-            Forked Tales
-        </a>
-        <p class="tagline">Worlds that expand</p>
+        <div class="header-left">
+            <a class="logo" onclick="navigateTo('home')">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h8M8 15h4"/>
+                </svg>
+                Forked Tales
+            </a>
+            <p class="tagline">Worlds that expand</p>
+        </div>
+        <div class="header-right" id="authSection"></div>
     </header>
-
     <main id="app"></main>
-
+    <div class="modal-overlay" id="authModal"><div class="modal"><div id="authModalContent"></div></div></div>
+    <div class="modal-overlay" id="storyModal">
+        <div class="modal">
+            <h2>Start a New Story</h2>
+            <p class="modal-subtitle">Every great tale begins with a single chapter.</p>
+            <div class="form-group"><label>Story Title</label><input type="text" id="storyTitle" placeholder="The Last Lighthouse Keeper..."></div>
+            <div class="form-group"><label>Genre</label><select id="storyGenre"><option value="Fantasy">Fantasy</option><option value="Science Fiction">Science Fiction</option><option value="Mystery">Mystery</option><option value="Horror">Horror</option><option value="Romance">Romance</option><option value="Adventure">Adventure</option><option value="Literary Fiction">Literary Fiction</option><option value="Thriller">Thriller</option></select></div>
+            <div class="form-group"><label>Description</label><input type="text" id="storyExcerpt" placeholder="A brief hook for your story..."></div>
+            <div class="form-group"><label>First Chapter Title</label><input type="text" id="firstChapterTitle" placeholder="Chapter 1: The Beginning..."></div>
+            <div class="form-group"><label>First Chapter Content</label><textarea id="firstChapterContent" placeholder="Begin your story here..."></textarea></div>
+            <div id="storyFormError" class="form-error"></div>
+            <div class="form-actions"><button class="btn btn-secondary" onclick="closeStoryModal()">Cancel</button><button class="btn btn-primary" onclick="createStory()">Publish Story</button></div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="chapterModal">
+        <div class="modal">
+            <h2>Write a New Chapter</h2>
+            <p class="modal-subtitle">Continue the story in your own direction.</p>
+            <div class="form-group"><label>Chapter Title</label><input type="text" id="chapterTitle" placeholder="The Unexpected Turn..."></div>
+            <div class="form-group"><label>Chapter Content</label><textarea id="chapterContent" placeholder="Continue the story..."></textarea></div>
+            <div id="chapterFormError" class="form-error"></div>
+            <div class="form-actions"><button class="btn btn-secondary" onclick="closeChapterModal()">Cancel</button><button class="btn btn-primary" onclick="createChapter()">Publish Chapter</button></div>
+        </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
     <script>
-        const storiesData = {
-            "lighthouse": {
-                id: "lighthouse",
-                title: "The Last Lighthouse Keeper",
-                author: "Community",
-                genre: "Gothic Mystery",
-                excerpt: "A storm like no other approaches Widow's Point, and with it, a ship that shouldn't exist. Keeper Elara must face an ancient choice.",
-                coverClass: "lighthouse",
-                totalChapters: 6,
-                totalBranches: 4,
-                likes: 892,
-                chapters: {
-                    "1": {
-                        id: "1",
-                        number: 1,
-                        title: "The Storm Arrives",
-                        content: `The lighthouse had stood on Widow's Point for one hundred and thirty-seven years, and Elara had been its keeper for the last twelve. She knew every creak of its iron stairs, every whisper of wind through its gallery windows, every rhythm of its ancient Fresnel lens as it swept its beam across the churning Atlantic.
-
-But she had never seen a storm like this one.
-
-The barometer had dropped so fast she thought it was broken. The sky had turned from gray to green to a purple so dark it seemed to swallow light itself. And the waves—the waves were wrong. They didn't crash against the rocks below. They climbed them, reaching upward like hands.
-
-Elara checked the oil reserves, wound the clockwork mechanism, and tried to ignore the feeling that had settled in her chest since dawn. The feeling that something was coming. Not the storm—something in it.
-
-At precisely 7:43 PM, as she made her evening round of the gallery, she saw it. A ship. Impossibly close to the rocks, running dark, no lights at all. And it was headed straight for the point.`,
-                        branches: ["2a", "2b"],
-                        likes: 342,
-                        rating: 4.7
-                    },
-                    "2a": {
-                        id: "2a",
-                        number: 2,
-                        title: "The Signal",
-                        content: `Elara's hands moved before her mind caught up. She grabbed the signal lamp from its hook—the old one, the one her grandfather had used—and began flashing the universal warning. Danger. Rocks. Turn back.
-
-The ship didn't change course.
-
-She flashed again, more desperately now, the brass handle growing hot in her grip. Still nothing. The vessel was close enough now that she could make out its shape: a schooner, old-fashioned, the kind that hadn't sailed these waters in decades. Its sails were full despite the wind blowing the wrong direction.
-
-That was when she noticed the crew.
-
-They lined the deck, dozens of them, all facing the lighthouse. All facing her. And though the distance should have made it impossible, she could see their eyes. They weren't looking at the rocks or the shore or even the lighthouse beam sweeping overhead.
-
-They were looking at the light in her hand.
-
-One of them raised an arm and pointed. Not at her—past her. Elara turned slowly, the signal lamp still clutched to her chest, and looked up at the great lens above. Something was moving inside it.`,
-                        branches: ["3aa", "3ab"],
-                        likes: 287,
-                        rating: 4.8,
-                        parent: "1"
-                    },
-                    "2b": {
-                        id: "2b",
-                        number: 2,
-                        title: "The Descent",
-                        content: `She had to reach them. Whatever madness drove a captain to run dark in this storm, there would be survivors when that ship hit the rocks. There were always survivors, and it was her job to save them.
-
-Elara grabbed her oilskin coat from the hook by the door and descended the spiral stairs, her footsteps echoing against the iron. One hundred and eighty-seven steps to the bottom. She had counted them a thousand times. But tonight, she counted two hundred and three, and when she reached the bottom, the door was different.
-
-It was older. The red paint she had applied last spring was gone, replaced by bare wood, gray and salt-worn. The brass handle she had polished that morning was green with decades of verdigris.
-
-Her hand hesitated on the latch. Through the small window, she could see the rocks, the spray, the approaching ship. But she could also see something else. People. Already on the shore. Dozens of them, standing motionless in the rain, all wearing clothes from another century.
-
-They were waiting for her.
-
-The door opened from the other side.`,
-                        branches: ["3ba"],
-                        likes: 156,
-                        rating: 4.5,
-                        parent: "1"
-                    },
-                    "3aa": {
-                        id: "3aa",
-                        number: 3,
-                        title: "The Keeper's Log",
-                        content: `The thing in the lens was light itself—but wrong, somehow condensed, a brightness that cast no illumination. It pulsed like a heartbeat, and with each pulse, Elara felt her own heart stutter in response.
-
-She dropped the signal lamp. It clattered down the gallery stairs, its flame extinguishing, but she barely noticed. She was walking toward the lens now, her feet moving without her permission, drawn by something older than thought.
-
-The logbook. The thought surfaced from somewhere deep. Check the logbook.
-
-Her grandfather's voice, she realized. A memory from childhood, when he would sit her on his knee and tell her the rules. "If you ever see something you can't explain, Elara, you check the keeper's log. Every keeper before you has faced the sea's strangeness. They left us their wisdom."
-
-She tore her gaze from the pulsing light and stumbled down to the watch room, where the leather-bound log sat on its wooden stand. Her hands trembled as she turned to the last entry—her own, from that morning. But there was writing after it. Writing that hadn't been there before.
-
-In handwriting she recognized as her own:
-
-"It comes every 137 years. You cannot stop it. You can only choose: the light, or the dark. I chose wrong. Don't make my mistake. —E.M., 1887"
-
-Her initials. Elara Mitchell.`,
-                        branches: [],
-                        likes: 198,
-                        rating: 4.9,
-                        parent: "2a"
-                    },
-                    "3ab": {
-                        id: "3ab",
-                        number: 3,
-                        title: "The Glass Prison",
-                        content: `Elara didn't turn around. Whatever was in the lens, whatever those sailors wanted her to see—she refused. She had been keeper here long enough to know that some things in the dark wanted to be witnessed, and witnessing gave them power.
-
-Instead, she closed her eyes and began to recite. Not a prayer—she had never been religious—but the keeper's oath, the words her grandfather had made her memorize before he would let her climb the tower alone.
-
-"I am the keeper of the light. The light serves the living. I do not serve the light."
-
-The pulsing behind her intensified. She could feel it through her closed eyelids, warm and insistent.
-
-"The sea takes what it will. I do not bargain with the sea."
-
-A sound now, like glass singing, like a wine glass stroked by a wet finger, but vast, filling the gallery.
-
-"I keep the flame. The flame does not keep me."
-
-Silence.
-
-When Elara opened her eyes, she was no longer in the gallery. She was inside the lens itself, surrounded by prisms of crystal twice her height, and through their facets she could see a hundred versions of the sea, a hundred different storms, a hundred ships approaching the rocks. In every one, a woman who looked like her stood in the gallery.
-
-In every one, she was making a different choice.`,
-                        branches: [],
-                        likes: 145,
-                        rating: 4.6,
-                        parent: "2a"
-                    },
-                    "3ba": {
-                        id: "3ba",
-                        number: 3,
-                        title: "The Welcome Party",
-                        content: `The man in the doorway wore a keeper's uniform—the old style, with brass buttons and a peaked cap. His face was weathered, kind, and utterly impossible.
-
-"You're early," he said, sounding disappointed. "The light hasn't finished its work yet."
-
-"Who are you?" Elara meant to shout, but it came out a whisper.
-
-"Same as you. Same as all of us." He gestured to the figures on the shore, and Elara saw now that they were men and women, all in keeper's attire spanning decades of fashion. "We kept the light. And when our time came, we made the choice."
-
-"What choice?"
-
-The old keeper smiled, but his eyes were sad. "The light needs fuel, Elara. Always has. Most people think it burns oil, and it does—during the quiet years. But every hundred and thirty-seven years, when the storm comes, it needs something more."
-
-Behind her, up in the tower, the beam swept past. But it wasn't the warm amber she knew. It was white. Cold. Hungry.
-
-"The ship," she said, understanding flooding through her. "You're bringing me a ship."
-
-"We're bringing you a choice," the old keeper corrected. "Same one we all got. The ship carries forty-three souls. You can save them—guide them past the rocks, let them live. But then..." He looked up at the tower. "The light goes dark. Forever. And everything it's been holding back comes through."
-
-"Or?"
-
-"Or you let them crash. Forty-three souls feed the light for another hundred and thirty-seven years. And you join us here, on the shore, waiting for the next keeper."
-
-The ship was almost on the rocks now. She had seconds to decide.`,
-                        branches: [],
-                        likes: 203,
-                        rating: 4.7,
-                        parent: "2b"
-                    }
-                }
-            },
-            "echoes": {
-                id: "echoes",
-                title: "Echoes of the Green",
-                author: "Community",
-                genre: "Fantasy",
-                excerpt: "When the ancient forest begins to sing, young botanist Maya discovers that plants have been keeping humanity's darkest secrets.",
-                coverClass: "forest",
-                totalChapters: 0,
-                totalBranches: 0,
-                likes: 0,
-                chapters: {}
-            },
-            "neon": {
-                id: "neon",
-                title: "Neon Requiem",
-                author: "Community",
-                genre: "Cyberpunk",
-                excerpt: "In a city where memories can be bought and sold, detective Kai trades away pieces of himself to solve one last case.",
-                coverClass: "city",
-                totalChapters: 0,
-                totalBranches: 0,
-                likes: 0,
-                chapters: {}
-            }
-        };
-
-        let currentPage = 'home';
-        let currentStoryId = null;
-        let currentChapterId = null;
-        let chapterPath = [];
-
-        function navigateTo(page, storyId = null, chapterId = null) {
-            currentPage = page;
-            currentStoryId = storyId;
-            
-            if (page === 'reader' && storyId) {
-                const story = storiesData[storyId];
-                if (story && Object.keys(story.chapters).length > 0) {
-                    currentChapterId = chapterId || "1";
-                    chapterPath = [currentChapterId];
-                }
-            }
-            
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        const firebaseConfig={apiKey:"AIzaSyDd2WwG7nc_ZEIAL8qsRPyRJNtF-8VzSzg",authDomain:"forked-tales.firebaseapp.com",projectId:"forked-tales",storageBucket:"forked-tales.firebasestorage.app",messagingSenderId:"986311450924",appId:"1:986311450924:web:ab63066dd5a06f106b4c89"};
+        firebase.initializeApp(firebaseConfig);
+        const auth=firebase.auth(),db=firebase.firestore();
+        let currentUser=null,currentPage='home',currentStoryId=null,currentChapterId=null,chapterPath=[],stories=[],currentStory=null,chapters={},parentChapterForNewChapter=null;
+        
+        auth.onAuthStateChanged(user=>{currentUser=user;renderAuthSection();if(currentPage==='home')render()});
+        
+        function renderAuthSection(){
+            const s=document.getElementById('authSection');
+            s.innerHTML=currentUser?`<span class="user-info">${currentUser.email}</span><button class="btn btn-ghost" onclick="signOut()">Sign Out</button>`:`<button class="btn btn-secondary" onclick="showAuthModal('login')">Log In</button><button class="btn btn-primary" onclick="showAuthModal('signup')">Sign Up</button>`;
         }
-
-        function getChapter(id) {
-            if (!currentStoryId) return null;
-            return storiesData[currentStoryId].chapters[id];
+        
+        function showAuthModal(mode){
+            const m=document.getElementById('authModal'),c=document.getElementById('authModalContent');
+            c.innerHTML=mode==='login'?`<h2>Welcome Back</h2><p class="modal-subtitle">Sign in to continue your journey.</p><div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="your@email.com"></div><div class="form-group"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••"></div><div id="authError" class="form-error"></div><div class="form-actions"><button class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button><button class="btn btn-primary" onclick="login()">Log In</button></div><p class="auth-switch">Don't have an account? <a onclick="showAuthModal('signup')">Sign up</a></p>`:`<h2>Join Forked Tales</h2><p class="modal-subtitle">Create an account to write and share stories.</p><div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="your@email.com"></div><div class="form-group"><label>Password</label><input type="password" id="authPassword" placeholder="At least 6 characters"></div><div id="authError" class="form-error"></div><div class="form-actions"><button class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button><button class="btn btn-primary" onclick="signup()">Create Account</button></div><p class="auth-switch">Already have an account? <a onclick="showAuthModal('login')">Log in</a></p>`;
+            m.classList.add('active');
         }
-
-        function getBranchDepth(chapterId) {
-            let depth = 0;
-            let current = getChapter(chapterId);
-            while (current) {
-                depth++;
-                if (current.branches && current.branches.length > 0) {
-                    let bestBranch = current.branches[0];
-                    let bestLikes = 0;
-                    current.branches.forEach(branchId => {
-                        const branch = getChapter(branchId);
-                        if (branch && branch.likes > bestLikes) {
-                            bestLikes = branch.likes;
-                            bestBranch = branchId;
-                        }
-                    });
-                    current = getChapter(bestBranch);
-                } else {
-                    break;
-                }
+        
+        function closeAuthModal(){document.getElementById('authModal').classList.remove('active')}
+        async function login(){const e=document.getElementById('authEmail').value,p=document.getElementById('authPassword').value,err=document.getElementById('authError');try{await auth.signInWithEmailAndPassword(e,p);closeAuthModal()}catch(error){err.textContent=error.message}}
+        async function signup(){const e=document.getElementById('authEmail').value,p=document.getElementById('authPassword').value,err=document.getElementById('authError');try{await auth.createUserWithEmailAndPassword(e,p);closeAuthModal()}catch(error){err.textContent=error.message}}
+        function signOut(){auth.signOut()}
+        
+        function showStoryModal(){if(!currentUser){showAuthModal('signup');return}document.getElementById('storyModal').classList.add('active')}
+        function closeStoryModal(){document.getElementById('storyModal').classList.remove('active');['storyTitle','storyExcerpt','firstChapterTitle','firstChapterContent'].forEach(id=>document.getElementById(id).value='');document.getElementById('storyFormError').textContent=''}
+        
+        async function createStory(){
+            const title=document.getElementById('storyTitle').value.trim(),genre=document.getElementById('storyGenre').value,excerpt=document.getElementById('storyExcerpt').value.trim(),chapterTitle=document.getElementById('firstChapterTitle').value.trim(),chapterContent=document.getElementById('firstChapterContent').value.trim(),err=document.getElementById('storyFormError');
+            if(!title||!excerpt||!chapterTitle||!chapterContent){err.textContent='Please fill in all fields.';return}
+            try{
+                const storyRef=await db.collection('stories').add({title,genre,excerpt,authorId:currentUser.uid,authorEmail:currentUser.email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),totalChapters:1,totalBranches:0,likes:0});
+                await db.collection('stories').doc(storyRef.id).collection('chapters').add({title:chapterTitle,content:chapterContent,number:1,authorId:currentUser.uid,authorEmail:currentUser.email,parentId:null,likes:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+                closeStoryModal();loadStories();
+            }catch(error){err.textContent=error.message}
+        }
+        
+        function showChapterModal(parentId){if(!currentUser){showAuthModal('signup');return}parentChapterForNewChapter=parentId;document.getElementById('chapterModal').classList.add('active')}
+        function closeChapterModal(){document.getElementById('chapterModal').classList.remove('active');document.getElementById('chapterTitle').value='';document.getElementById('chapterContent').value='';document.getElementById('chapterFormError').textContent='';parentChapterForNewChapter=null}
+        
+        async function createChapter(){
+            const title=document.getElementById('chapterTitle').value.trim(),content=document.getElementById('chapterContent').value.trim(),err=document.getElementById('chapterFormError');
+            if(!title||!content){err.textContent='Please fill in all fields.';return}
+            try{
+                const parentChapter=chapters[parentChapterForNewChapter],newNum=parentChapter?parentChapter.number+1:1;
+                await db.collection('stories').doc(currentStoryId).collection('chapters').add({title,content,number:newNum,authorId:currentUser.uid,authorEmail:currentUser.email,parentId:parentChapterForNewChapter,likes:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+                await db.collection('stories').doc(currentStoryId).update({totalChapters:firebase.firestore.FieldValue.increment(1),totalBranches:firebase.firestore.FieldValue.increment(1)});
+                closeChapterModal();await loadChapters(currentStoryId);render();
+            }catch(error){err.textContent=error.message}
+        }
+        
+        async function loadStories(){try{const snap=await db.collection('stories').orderBy('createdAt','desc').get();stories=snap.docs.map(d=>({id:d.id,...d.data()}));render()}catch(e){console.error(e)}}
+        async function loadChapters(storyId){try{const snap=await db.collection('stories').doc(storyId).collection('chapters').get();chapters={};snap.docs.forEach(d=>{chapters[d.id]={id:d.id,...d.data(),branches:[]}});Object.values(chapters).forEach(ch=>{if(ch.parentId&&chapters[ch.parentId])chapters[ch.parentId].branches.push(ch.id)});Object.values(chapters).forEach(ch=>{ch.branches.sort((a,b)=>(chapters[b].likes||0)-(chapters[a].likes||0))})}catch(e){console.error(e)}}
+        async function loadStory(storyId){try{const d=await db.collection('stories').doc(storyId).get();if(d.exists)currentStory={id:d.id,...d.data()}}catch(e){console.error(e)}}
+        
+        async function navigateTo(page,storyId=null){
+            currentPage=page;currentStoryId=storyId;
+            if(page==='home')await loadStories();
+            else if(page==='reader'&&storyId){await loadStory(storyId);await loadChapters(storyId);const first=Object.values(chapters).find(ch=>!ch.parentId);if(first){currentChapterId=first.id;chapterPath=[first.id]}}
+            render();window.scrollTo({top:0,behavior:'smooth'});
+        }
+        
+        function navigateToChapter(chapterId){
+            currentChapterId=chapterId;const ch=chapters[chapterId];
+            if(ch&&ch.parentId){const idx=chapterPath.indexOf(ch.parentId);if(idx!==-1)chapterPath=chapterPath.slice(0,idx+1)}
+            if(!chapterPath.includes(chapterId))chapterPath.push(chapterId);
+            render();window.scrollTo({top:0,behavior:'smooth'});
+        }
+        
+        function navigateToPathIndex(index){chapterPath=chapterPath.slice(0,index+1);currentChapterId=chapterPath[index];render();window.scrollTo({top:0,behavior:'smooth'})}
+        function getBranchDepth(chapterId){let d=0,c=chapters[chapterId];while(c){d++;if(c.branches&&c.branches.length>0)c=chapters[c.branches[0]];else break}return d}
+        
+        function renderHome(){
+            const cards=stories.map(s=>`<div class="story-card" onclick="navigateTo('reader','${s.id}')"><div class="story-card-cover"><svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="story-card-body"><div class="story-card-genre">${s.genre||'Fiction'}</div><h3 class="story-card-title">${s.title}</h3><p class="story-card-excerpt">${s.excerpt}</p><div class="story-card-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${s.totalChapters||0} chapters</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12"/><path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>${s.totalBranches||0} branches</span></div></div></div>`).join('');
+            const empty=stories.length===0?'<div class="empty-state" style="grid-column:1/-1"><h3>No stories yet</h3><p>Be the first to start a story!</p></div>':'';
+            return `<div class="home-hero"><h1>Discover Branching Stories</h1><p>Every chapter is a crossroads. Read the path others have forged, or write your own.</p></div><div class="section-header"><h2>Stories</h2></div><div class="stories-grid">${cards}${empty}<div class="story-card create-new" onclick="showStoryModal()"><div class="story-card-cover"><svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div><div class="story-card-body"><h3 class="story-card-title">Start a New Story</h3></div></div></div>`;
+        }
+        
+        function renderReader(){
+            if(!currentStory||!currentChapterId||!chapters[currentChapterId])return '<div class="loading">Loading story</div>';
+            const ch=chapters[currentChapterId];
+            let breadcrumb='';chapterPath.forEach((pid,i)=>{const pch=chapters[pid];if(!pch)return;const isLast=i===chapterPath.length-1;if(i>0)breadcrumb+='<span class="separator">→</span>';breadcrumb+=isLast?`<span class="current">Ch. ${pch.number}</span>`:`<button onclick="navigateToPathIndex(${i})">Ch. ${pch.number}</button>`});
+            let branchesHtml='';
+            if(ch.branches&&ch.branches.length>0){
+                const cards=ch.branches.map((bid,i)=>{const b=chapters[bid];if(!b)return '';const rec=i===0,preview=b.content.substring(0,150)+'...',depth=getBranchDepth(bid);return `<div class="branch-card ${rec?'recommended':''}" onclick="navigateToChapter('${bid}')"><div class="branch-title">${b.title}</div><div class="branch-preview">${preview}</div><div class="branch-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>${b.likes||0} likes</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${depth} chapters deep</span></div></div>`}).join('');
+                branchesHtml=`<div class="branches"><div class="branches-header">Continue Reading</div><div class="branch-options">${cards}<button class="add-chapter-btn" onclick="showChapterModal('${ch.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Write your own continuation</button></div></div>`;
+            }else{
+                branchesHtml=`<div class="story-end"><svg class="story-end-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 6v6M9 12h6"/></svg><h3>End of this branch</h3><p>This story path awaits its next chapter.</p><button class="add-chapter-btn" style="max-width:300px;margin:1.5rem auto 0" onclick="showChapterModal('${ch.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Continue this story</button></div>`;
             }
-            return depth;
+            const content=ch.content.split('\n\n').map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+            const author=ch.authorEmail?ch.authorEmail.split('@')[0]:'Anonymous';
+            const storyAuthor=currentStory.authorEmail?currentStory.authorEmail.split('@')[0]:'Anonymous';
+            return `<div class="reader-container"><div class="story-header"><h1 class="story-title">${currentStory.title}</h1><p class="story-author">by ${storyAuthor}</p></div><nav class="chapter-path">${breadcrumb}</nav><article class="chapter"><div class="chapter-number">Chapter ${ch.number}</div><h2 class="chapter-title">${ch.title}</h2><p class="chapter-author">written by ${author}</p><div class="chapter-content">${content}</div>${branchesHtml}</article></div>`;
         }
-
-        function navigateToChapter(chapterId) {
-            currentChapterId = chapterId;
-            
-            const chapter = getChapter(chapterId);
-            if (chapter && chapter.parent) {
-                const parentIndex = chapterPath.indexOf(chapter.parent);
-                if (parentIndex !== -1) {
-                    chapterPath = chapterPath.slice(0, parentIndex + 1);
-                }
-            }
-            if (!chapterPath.includes(chapterId)) {
-                chapterPath.push(chapterId);
-            }
-            
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function navigateToPathIndex(index) {
-            chapterPath = chapterPath.slice(0, index + 1);
-            currentChapterId = chapterPath[index];
-            render();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderHome() {
-            const storyCards = Object.values(storiesData).map(story => {
-                const hasContent = Object.keys(story.chapters).length > 0;
-                
-                return `
-                    <div class="story-card" onclick="${hasContent ? `navigateTo('reader', '${story.id}')` : `alert('This story is waiting for its first chapter!')`}">
-                        <div class="story-card-cover ${story.coverClass}">
-                            <svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                            </svg>
-                        </div>
-                        <div class="story-card-body">
-                            <div class="story-card-genre">${story.genre}</div>
-                            <h3 class="story-card-title">${story.title}</h3>
-                            <p class="story-card-excerpt">${story.excerpt}</p>
-                            <div class="story-card-meta">
-                                <span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                                    </svg>
-                                    ${story.totalChapters} chapters
-                                </span>
-                                <span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M6 3v12"/>
-                                        <path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
-                                        <path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
-                                        <path d="M18 9a9 9 0 0 1-9 9"/>
-                                    </svg>
-                                    ${story.totalBranches} branches
-                                </span>
-                                <span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                                    </svg>
-                                    ${story.likes}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            return `
-                <div class="home-hero">
-                    <h1>Discover Branching Stories</h1>
-                    <p>Every chapter is a crossroads. Read the path others have forged, or write your own.</p>
-                </div>
-                
-                <div class="section-header">
-                    <h2>Featured Stories</h2>
-                </div>
-                
-                <div class="stories-grid">
-                    ${storyCards}
-                    <div class="story-card create-new" onclick="alert('Story creation coming soon!')">
-                        <div class="story-card-cover">
-                            <svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                                <line x1="12" y1="5" x2="12" y2="19"/>
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                            </svg>
-                        </div>
-                        <div class="story-card-body">
-                            <h3 class="story-card-title">Start a New Story</h3>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderReader() {
-            const story = storiesData[currentStoryId];
-            const chapter = getChapter(currentChapterId);
-            
-            if (!chapter) {
-                return `<p>Chapter not found.</p>`;
-            }
-
-            let breadcrumbHtml = '';
-            chapterPath.forEach((pathChapterId, index) => {
-                const pathChapter = getChapter(pathChapterId);
-                const isLast = index === chapterPath.length - 1;
-                
-                if (index > 0) {
-                    breadcrumbHtml += '<span class="separator">→</span>';
-                }
-                
-                if (isLast) {
-                    breadcrumbHtml += `<span class="current">Ch. ${pathChapter.number}</span>`;
-                } else {
-                    breadcrumbHtml += `<button onclick="navigateToPathIndex(${index})">Ch. ${pathChapter.number}</button>`;
-                }
-            });
-
-            let branchesHtml = '';
-            if (chapter.branches && chapter.branches.length > 0) {
-                const sortedBranches = [...chapter.branches].sort((a, b) => {
-                    return getChapter(b).likes - getChapter(a).likes;
-                });
-                
-                const branchCards = sortedBranches.map((branchId, index) => {
-                    const branch = getChapter(branchId);
-                    const isRecommended = index === 0;
-                    const preview = branch.content.substring(0, 150) + '...';
-                    const depth = getBranchDepth(branchId);
-                    
-                    return `
-                        <div class="branch-card ${isRecommended ? 'recommended' : ''}" onclick="navigateToChapter('${branchId}')">
-                            <div class="branch-title">${branch.title}</div>
-                            <div class="branch-preview">${preview}</div>
-                            <div class="branch-meta">
-                                <span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                                    </svg>
-                                    ${branch.rating.toFixed(1)} rating
-                                </span>
-                                <span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                                    </svg>
-                                    ${branch.likes} likes
-                                </span>
-                                <span>
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                                    </svg>
-                                    ${depth} chapters deep
-                                </span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-
-                branchesHtml = `
-                    <div class="branches">
-                        <div class="branches-header">Continue Reading</div>
-                        <div class="branch-options">
-                            ${branchCards}
-                            <button class="add-chapter-btn" onclick="alert('Chapter creation coming in Phase 3!')">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <line x1="12" y1="5" x2="12" y2="19"/>
-                                    <line x1="5" y1="12" x2="19" y2="12"/>
-                                </svg>
-                                Write your own continuation
-                            </button>
-                        </div>
-                    </div>
-                `;
-            } else {
-                branchesHtml = `
-                    <div class="story-end">
-                        <svg class="story-end-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                            <path d="M12 6v6M9 12h6"/>
-                        </svg>
-                        <h3>End of this branch</h3>
-                        <p>This story path awaits its next chapter.</p>
-                        <button class="add-chapter-btn" style="max-width: 300px; margin: 1.5rem auto 0;" onclick="alert('Chapter creation coming in Phase 3!')">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <line x1="12" y1="5" x2="12" y2="19"/>
-                                <line x1="5" y1="12" x2="19" y2="12"/>
-                            </svg>
-                            Continue this story
-                        </button>
-                    </div>
-                `;
-            }
-
-            const formattedContent = chapter.content
-                .split('\n\n')
-                .map(p => `<p>${p}</p>`)
-                .join('');
-
-            return `
-                <div class="reader-container">
-                    <div class="story-header">
-                        <h1 class="story-title">${story.title}</h1>
-                        <p class="story-author">by ${story.author}</p>
-                    </div>
-                    
-                    <nav class="chapter-path">
-                        ${breadcrumbHtml}
-                    </nav>
-                    
-                    <article class="chapter">
-                        <div class="chapter-number">Chapter ${chapter.number}</div>
-                        <h2 class="chapter-title">${chapter.title}</h2>
-                        <div class="chapter-content">
-                            ${formattedContent}
-                        </div>
-                        ${branchesHtml}
-                    </article>
-                </div>
-            `;
-        }
-
-        function render() {
-            const app = document.getElementById('app');
-            
-            if (currentPage === 'home') {
-                app.innerHTML = renderHome();
-            } else if (currentPage === 'reader') {
-                app.innerHTML = renderReader();
-            }
-        }
-
-        render();
+        
+        function render(){document.getElementById('app').innerHTML=currentPage==='home'?renderHome():renderReader()}
+        loadStories();
     </script>
 </body>
 </html>
