@@ -104,14 +104,52 @@
         .story-end-icon{width:48px;height:48px;stroke:var(--gold);margin-bottom:1rem}
         .story-end h3{font-size:1.5rem;margin-bottom:0.5rem}
         .story-end p{font-family:'Outfit',sans-serif;font-size:0.9rem;color:var(--ink-light)}
-        .add-chapter-btn{display:flex;align-items:center;justify-content:center;gap:0.5rem;width:100%;padding:1rem;margin-top:1rem;background:transparent;border:2px dashed var(--cream-dark);border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:500;color:var(--ink-light);cursor:pointer;transition:all 0.3s}
-        .add-chapter-btn:hover{border-color:var(--accent);color:var(--accent);background:white}
+        .add-chapter-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:1rem 2rem;margin-top:1.5rem;background:var(--accent);color:white;border:none;border-radius:8px;font-family:'Outfit',sans-serif;font-size:0.9rem;font-weight:500;cursor:pointer;transition:all 0.3s}
+        .add-chapter-btn:hover{background:var(--accent-hover)}
         .add-chapter-btn svg{width:18px;height:18px}
         .loading{text-align:center;padding:4rem;font-family:'Outfit',sans-serif;color:var(--ink-light)}
         .empty-state{text-align:center;padding:4rem 2rem;color:var(--ink-light)}
         .empty-state h3{font-size:1.5rem;color:var(--ink);margin-bottom:0.5rem}
         .empty-state p{font-family:'Outfit',sans-serif;font-size:0.95rem}
-        @media(max-width:600px){header{flex-direction:column;gap:1rem;text-align:center}.tagline{margin-left:0}.logo{font-size:1.6rem}.home-hero h1{font-size:2rem}.story-title{font-size:2rem}.chapter-content{font-size:1.1rem}main{padding:2rem 1.25rem 4rem}.stories-grid{grid-template-columns:1fr}.modal{padding:1.5rem}}
+        
+        /* Side Panel Styles */
+        .panel-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);opacity:0;visibility:hidden;transition:all 0.3s;z-index:999}
+        .panel-overlay.active{opacity:1;visibility:visible}
+        .side-panel{position:fixed;top:0;right:0;width:55%;max-width:750px;height:100%;background:white;box-shadow:-10px 0 50px rgba(0,0,0,0.2);transform:translateX(100%);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);z-index:1000;display:flex;flex-direction:column}
+        .side-panel.active{transform:translateX(0)}
+        .side-panel.fullscreen{width:100%;max-width:100%}
+        .panel-bar{padding:0.6rem 1.25rem;border-bottom:1px solid var(--cream-dark);display:flex;justify-content:space-between;align-items:center;background:var(--cream);gap:1rem}
+        .side-panel.fullscreen .panel-bar{padding:0.6rem 2rem}
+        .panel-bar-left{display:flex;align-items:center;gap:0.75rem;flex:1;min-width:0}
+        .panel-bar-title{font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;color:var(--ink-light);white-space:nowrap}
+        .panel-bar input{flex:1;padding:0.5rem 0.75rem;font-family:'Cormorant Garamond',serif;font-size:1.05rem;border:1px solid transparent;border-radius:4px;background:transparent;min-width:0}
+        .panel-bar input:hover{background:white;border-color:var(--cream-dark)}
+        .panel-bar input:focus{outline:none;border-color:var(--gold);background:white}
+        .panel-bar-right{display:flex;align-items:center;gap:0.4rem}
+        .icon-btn{width:32px;height:32px;border:none;background:transparent;cursor:pointer;border-radius:5px;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+        .icon-btn:hover{background:var(--cream-dark)}
+        .icon-btn svg{width:18px;height:18px;stroke:var(--ink-light)}
+        .panel-content{flex:1;display:flex;flex-direction:column;padding:0.75rem 1.25rem;min-height:0}
+        .side-panel.fullscreen .panel-content{padding:0.75rem 2rem}
+        .panel-content-inner{flex:1;display:flex;flex-direction:column;margin:0 auto;width:100%}
+        .side-panel.fullscreen .panel-content-inner{max-width:800px}
+        .panel-content textarea{flex:1;width:100%;padding:1rem;font-family:'Cormorant Garamond',serif;font-size:1.2rem;line-height:1.85;border:1px solid var(--cream-dark);border-radius:8px;background:var(--cream);resize:none;transition:all 0.2s}
+        .panel-content textarea:focus{outline:none;border-color:var(--gold);background:white}
+        .side-panel.fullscreen .panel-content textarea{font-size:1.3rem;background:white;border-color:transparent}
+        .side-panel.fullscreen .panel-content textarea:focus{border-color:var(--cream-dark)}
+        .panel-footer{padding:0.6rem 1.25rem;border-top:1px solid var(--cream-dark);display:flex;justify-content:space-between;align-items:center;background:var(--cream)}
+        .side-panel.fullscreen .panel-footer{padding:0.6rem 2rem}
+        .panel-footer-inner{display:flex;justify-content:space-between;align-items:center;width:100%;margin:0 auto}
+        .side-panel.fullscreen .panel-footer-inner{max-width:800px}
+        .panel-stats{font-family:'Outfit',sans-serif;font-size:0.75rem;color:var(--ink-light)}
+        .panel-actions{display:flex;gap:0.5rem}
+        .panel-actions .btn{padding:0.5rem 1rem;font-size:0.8rem}
+        .panel-error{color:var(--error);font-family:'Outfit',sans-serif;font-size:0.75rem;margin-right:1rem}
+        .esc-hint{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:0.5rem 1rem;border-radius:5px;font-family:'Outfit',sans-serif;font-size:0.75rem;opacity:0;visibility:hidden;transition:all 0.3s;z-index:1001}
+        .esc-hint kbd{background:rgba(255,255,255,0.2);padding:0.15rem 0.4rem;border-radius:3px;margin-right:0.3rem}
+        .side-panel.fullscreen.active ~ .esc-hint{opacity:1;visibility:visible}
+        
+        @media(max-width:768px){header{flex-direction:column;gap:1rem;text-align:center}.tagline{margin-left:0}.logo{font-size:1.6rem}.home-hero h1{font-size:2rem}.story-title{font-size:2rem}.chapter-content{font-size:1.1rem}main{padding:2rem 1.25rem 4rem}.stories-grid{grid-template-columns:1fr}.modal{padding:1.5rem}.side-panel{width:100%}}
     </style>
 </head>
 <body>
@@ -128,7 +166,11 @@
         <div class="header-right" id="authSection"></div>
     </header>
     <main id="app"></main>
+
+    <!-- Auth Modal -->
     <div class="modal-overlay" id="authModal"><div class="modal"><div id="authModalContent"></div></div></div>
+
+    <!-- Story Modal (for creating new stories) -->
     <div class="modal-overlay" id="storyModal">
         <div class="modal">
             <h2>Start a New Story</h2>
@@ -142,16 +184,47 @@
             <div class="form-actions"><button class="btn btn-secondary" onclick="closeStoryModal()">Cancel</button><button class="btn btn-primary" onclick="createStory()">Publish Story</button></div>
         </div>
     </div>
-    <div class="modal-overlay" id="chapterModal">
-        <div class="modal">
-            <h2>Write a New Chapter</h2>
-            <p class="modal-subtitle">Continue the story in your own direction.</p>
-            <div class="form-group"><label>Chapter Title</label><input type="text" id="chapterTitle" placeholder="The Unexpected Turn..."></div>
-            <div class="form-group"><label>Chapter Content</label><textarea id="chapterContent" placeholder="Continue the story..."></textarea></div>
-            <div id="chapterFormError" class="form-error"></div>
-            <div class="form-actions"><button class="btn btn-secondary" onclick="closeChapterModal()">Cancel</button><button class="btn btn-primary" onclick="createChapter()">Publish Chapter</button></div>
+
+    <!-- Side Panel for Chapter Creation -->
+    <div class="panel-overlay" id="chapterOverlay" onclick="closeChapterPanel()"></div>
+    <div class="side-panel" id="chapterPanel">
+        <div class="panel-bar">
+            <div class="panel-bar-left">
+                <span class="panel-bar-title">Title:</span>
+                <input type="text" placeholder="Chapter title..." id="chapterTitle">
+            </div>
+            <div class="panel-bar-right">
+                <button class="icon-btn" onclick="togglePanelFullscreen()" title="Toggle fullscreen">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="panelExpandIcon">
+                        <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="panelCollapseIcon" style="display:none">
+                        <polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" onclick="closeChapterPanel()" title="Close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="panel-content">
+            <div class="panel-content-inner">
+                <textarea placeholder="Write your chapter..." id="chapterContent"></textarea>
+            </div>
+        </div>
+        <div class="panel-footer">
+            <div class="panel-footer-inner">
+                <span class="panel-stats"><span id="wordCount">0</span> words · <span id="readTime">0</span> min read</span>
+                <div class="panel-actions">
+                    <span class="panel-error" id="chapterFormError"></span>
+                    <button class="btn btn-secondary" onclick="closeChapterPanel()">Cancel</button>
+                    <button class="btn btn-primary" onclick="createChapter()">Publish</button>
+                </div>
+            </div>
         </div>
     </div>
+    <div class="esc-hint"><kbd>Esc</kbd> to collapse</div>
+
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
@@ -159,7 +232,7 @@
         const firebaseConfig={apiKey:"AIzaSyDd2WwG7nc_ZEIAL8qsRPyRJNtF-8VzSzg",authDomain:"forked-tales.firebaseapp.com",projectId:"forked-tales",storageBucket:"forked-tales.firebasestorage.app",messagingSenderId:"986311450924",appId:"1:986311450924:web:ab63066dd5a06f106b4c89"};
         firebase.initializeApp(firebaseConfig);
         const auth=firebase.auth(),db=firebase.firestore();
-        let currentUser=null,currentPage='home',currentStoryId=null,currentChapterId=null,chapterPath=[],stories=[],currentStory=null,chapters={},parentChapterForNewChapter=null;
+        let currentUser=null,currentPage='home',currentStoryId=null,currentChapterId=null,chapterPath=[],stories=[],currentStory=null,chapters={},parentChapterForNewChapter=null,isPanelFullscreen=false;
         
         auth.onAuthStateChanged(user=>{currentUser=user;renderAuthSection();if(currentPage==='home')render()});
         
@@ -173,7 +246,6 @@
             c.innerHTML=mode==='login'?`<h2>Welcome Back</h2><p class="modal-subtitle">Sign in to continue your journey.</p><div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="your@email.com"></div><div class="form-group"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••"></div><div id="authError" class="form-error"></div><div class="form-actions"><button class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button><button class="btn btn-primary" onclick="login()">Log In</button></div><p class="auth-switch">Don't have an account? <a onclick="showAuthModal('signup')">Sign up</a></p>`:`<h2>Join Forked Tales</h2><p class="modal-subtitle">Create an account to write and share stories.</p><div class="form-group"><label>Email</label><input type="email" id="authEmail" placeholder="your@email.com"></div><div class="form-group"><label>Password</label><input type="password" id="authPassword" placeholder="At least 6 characters"></div><div id="authError" class="form-error"></div><div class="form-actions"><button class="btn btn-secondary" onclick="closeAuthModal()">Cancel</button><button class="btn btn-primary" onclick="signup()">Create Account</button></div><p class="auth-switch">Already have an account? <a onclick="showAuthModal('login')">Log in</a></p>`;
             m.classList.add('active');
         }
-        
         function closeAuthModal(){document.getElementById('authModal').classList.remove('active')}
         async function login(){const e=document.getElementById('authEmail').value,p=document.getElementById('authPassword').value,err=document.getElementById('authError');try{await auth.signInWithEmailAndPassword(e,p);closeAuthModal()}catch(error){err.textContent=error.message}}
         async function signup(){const e=document.getElementById('authEmail').value,p=document.getElementById('authPassword').value,err=document.getElementById('authError');try{await auth.createUserWithEmailAndPassword(e,p);closeAuthModal()}catch(error){err.textContent=error.message}}
@@ -192,8 +264,37 @@
             }catch(error){err.textContent=error.message}
         }
         
-        function showChapterModal(parentId){if(!currentUser){showAuthModal('signup');return}parentChapterForNewChapter=parentId;document.getElementById('chapterModal').classList.add('active')}
-        function closeChapterModal(){document.getElementById('chapterModal').classList.remove('active');document.getElementById('chapterTitle').value='';document.getElementById('chapterContent').value='';document.getElementById('chapterFormError').textContent='';parentChapterForNewChapter=null}
+        // Chapter Panel Functions
+        function showChapterPanel(parentId){
+            if(!currentUser){showAuthModal('signup');return}
+            parentChapterForNewChapter=parentId;
+            document.getElementById('chapterPanel').classList.add('active');
+            document.getElementById('chapterOverlay').classList.add('active');
+            document.body.style.overflow='hidden';
+        }
+        function closeChapterPanel(){
+            document.getElementById('chapterPanel').classList.remove('active','fullscreen');
+            document.getElementById('chapterOverlay').classList.remove('active');
+            document.body.style.overflow='';
+            document.getElementById('chapterTitle').value='';
+            document.getElementById('chapterContent').value='';
+            document.getElementById('chapterFormError').textContent='';
+            document.getElementById('wordCount').textContent='0';
+            document.getElementById('readTime').textContent='0';
+            parentChapterForNewChapter=null;
+            isPanelFullscreen=false;
+            updatePanelIcons();
+        }
+        function togglePanelFullscreen(){
+            isPanelFullscreen=!isPanelFullscreen;
+            document.getElementById('chapterPanel').classList.toggle('fullscreen',isPanelFullscreen);
+            document.getElementById('chapterOverlay').style.opacity=isPanelFullscreen?'0':'1';
+            updatePanelIcons();
+        }
+        function updatePanelIcons(){
+            document.getElementById('panelExpandIcon').style.display=isPanelFullscreen?'none':'block';
+            document.getElementById('panelCollapseIcon').style.display=isPanelFullscreen?'block':'none';
+        }
         
         async function createChapter(){
             const title=document.getElementById('chapterTitle').value.trim(),content=document.getElementById('chapterContent').value.trim(),err=document.getElementById('chapterFormError');
@@ -202,9 +303,21 @@
                 const parentChapter=chapters[parentChapterForNewChapter],newNum=parentChapter?parentChapter.number+1:1;
                 await db.collection('stories').doc(currentStoryId).collection('chapters').add({title,content,number:newNum,authorId:currentUser.uid,authorEmail:currentUser.email,parentId:parentChapterForNewChapter,likes:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
                 await db.collection('stories').doc(currentStoryId).update({totalChapters:firebase.firestore.FieldValue.increment(1),totalBranches:firebase.firestore.FieldValue.increment(1)});
-                closeChapterModal();await loadChapters(currentStoryId);render();
+                closeChapterPanel();await loadChapters(currentStoryId);render();
             }catch(error){err.textContent=error.message}
         }
+        
+        // Word count for panel
+        document.getElementById('chapterContent').addEventListener('input',e=>{
+            const text=e.target.value.trim();
+            const words=text?text.split(/\s+/).filter(w=>w).length:0;
+            const mins=Math.max(1,Math.ceil(words/200));
+            document.getElementById('wordCount').textContent=words;
+            document.getElementById('readTime').textContent=words===0?'0':mins;
+        });
+        
+        // Esc key handler
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isPanelFullscreen)togglePanelFullscreen()});
         
         async function loadStories(){try{const snap=await db.collection('stories').orderBy('createdAt','desc').get();stories=snap.docs.map(d=>({id:d.id,...d.data()}));render()}catch(e){console.error(e)}}
         async function loadChapters(storyId){try{const snap=await db.collection('stories').doc(storyId).collection('chapters').get();chapters={};snap.docs.forEach(d=>{chapters[d.id]={id:d.id,...d.data(),branches:[]}});Object.values(chapters).forEach(ch=>{if(ch.parentId&&chapters[ch.parentId])chapters[ch.parentId].branches.push(ch.id)});Object.values(chapters).forEach(ch=>{ch.branches.sort((a,b)=>(chapters[b].likes||0)-(chapters[a].likes||0))})}catch(e){console.error(e)}}
@@ -240,9 +353,9 @@
             let branchesHtml='';
             if(ch.branches&&ch.branches.length>0){
                 const cards=ch.branches.map((bid,i)=>{const b=chapters[bid];if(!b)return '';const rec=i===0,preview=b.content.substring(0,150)+'...',depth=getBranchDepth(bid);return `<div class="branch-card ${rec?'recommended':''}" onclick="navigateToChapter('${bid}')"><div class="branch-title">${b.title}</div><div class="branch-preview">${preview}</div><div class="branch-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>${b.likes||0} likes</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${depth} chapters deep</span></div></div>`}).join('');
-                branchesHtml=`<div class="branches"><div class="branches-header">Continue Reading</div><div class="branch-options">${cards}<button class="add-chapter-btn" onclick="showChapterModal('${ch.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Write your own continuation</button></div></div>`;
+                branchesHtml=`<div class="branches"><div class="branches-header">Continue Reading</div><div class="branch-options">${cards}<button class="add-chapter-btn" onclick="showChapterPanel('${ch.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Write your own continuation</button></div></div>`;
             }else{
-                branchesHtml=`<div class="story-end"><svg class="story-end-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 6v6M9 12h6"/></svg><h3>End of this branch</h3><p>This story path awaits its next chapter.</p><button class="add-chapter-btn" style="max-width:300px;margin:1.5rem auto 0" onclick="showChapterModal('${ch.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Continue this story</button></div>`;
+                branchesHtml=`<div class="story-end"><svg class="story-end-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 6v6M9 12h6"/></svg><h3>End of this branch</h3><p>This story path awaits its next chapter.</p><button class="add-chapter-btn" onclick="showChapterPanel('${ch.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Continue this story</button></div>`;
             }
             const content=ch.content.split('\n\n').map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
             const author=ch.authorEmail?ch.authorEmail.split('@')[0]:'Anonymous';
