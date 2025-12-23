@@ -247,8 +247,40 @@
             m.classList.add('active');
         }
         function closeAuthModal(){document.getElementById('authModal').classList.remove('active')}
-        async function login(){const e=document.getElementById('authEmail').value,p=document.getElementById('authPassword').value,err=document.getElementById('authError');try{await auth.signInWithEmailAndPassword(e,p);closeAuthModal()}catch(error){err.textContent=error.message}}
-        async function signup(){const e=document.getElementById('authEmail').value,p=document.getElementById('authPassword').value,err=document.getElementById('authError');try{await auth.createUserWithEmailAndPassword(e,p);closeAuthModal()}catch(error){err.textContent=error.message}}
+        async function login(){
+            const e=document.getElementById('authEmail').value.trim(),p=document.getElementById('authPassword').value,err=document.getElementById('authError');
+            if(!e||!p){err.textContent='Please enter both email and password.';return}
+            if(!e.includes('@')){err.textContent='Please enter a valid email address.';return}
+            try{
+                await auth.signInWithEmailAndPassword(e,p);
+                closeAuthModal();
+            }catch(error){
+                console.error('Login error:',error);
+                if(error.code==='auth/user-not-found')err.textContent='No account found with this email. Please sign up first.';
+                else if(error.code==='auth/wrong-password')err.textContent='Incorrect password. Please try again.';
+                else if(error.code==='auth/invalid-email')err.textContent='Invalid email address format.';
+                else if(error.code==='auth/user-disabled')err.textContent='This account has been disabled.';
+                else if(error.code==='auth/too-many-requests')err.textContent='Too many failed attempts. Please try again later.';
+                else err.textContent='Login failed: '+error.message;
+            }
+        }
+        async function signup(){
+            const e=document.getElementById('authEmail').value.trim(),p=document.getElementById('authPassword').value,err=document.getElementById('authError');
+            if(!e||!p){err.textContent='Please enter both email and password.';return}
+            if(!e.includes('@')){err.textContent='Please enter a valid email address.';return}
+            if(p.length<6){err.textContent='Password must be at least 6 characters long.';return}
+            try{
+                await auth.createUserWithEmailAndPassword(e,p);
+                closeAuthModal();
+            }catch(error){
+                console.error('Signup error:',error);
+                if(error.code==='auth/email-already-in-use')err.textContent='An account with this email already exists. Please log in instead.';
+                else if(error.code==='auth/invalid-email')err.textContent='Invalid email address format.';
+                else if(error.code==='auth/weak-password')err.textContent='Password is too weak. Please use a stronger password.';
+                else if(error.code==='auth/operation-not-allowed')err.textContent='Email/password accounts are not enabled. Please contact support.';
+                else err.textContent='Sign up failed: '+error.message;
+            }
+        }
         function signOut(){auth.signOut()}
         
         function showStoryModal(){if(!currentUser){showAuthModal('signup');return}document.getElementById('storyModal').classList.add('active')}
@@ -256,12 +288,25 @@
         
         async function createStory(){
             const title=document.getElementById('storyTitle').value.trim(),genre=document.getElementById('storyGenre').value,excerpt=document.getElementById('storyExcerpt').value.trim(),chapterTitle=document.getElementById('firstChapterTitle').value.trim(),chapterContent=document.getElementById('firstChapterContent').value.trim(),err=document.getElementById('storyFormError');
+            err.textContent='';
             if(!title||!excerpt||!chapterTitle||!chapterContent){err.textContent='Please fill in all fields.';return}
+            if(title.length<3){err.textContent='Story title must be at least 3 characters long.';return}
+            if(excerpt.length<10){err.textContent='Description must be at least 10 characters long.';return}
+            if(chapterContent.length<50){err.textContent='Chapter content must be at least 50 characters long.';return}
+            if(!currentUser){err.textContent='You must be logged in to create a story.';showAuthModal('signup');return}
             try{
                 const storyRef=await db.collection('stories').add({title,genre,excerpt,authorId:currentUser.uid,authorEmail:currentUser.email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),totalChapters:1,totalBranches:0,likes:0});
+                if(!storyRef||!storyRef.id){throw new Error('Failed to create story document.')}
                 await db.collection('stories').doc(storyRef.id).collection('chapters').add({title:chapterTitle,content:chapterContent,number:1,authorId:currentUser.uid,authorEmail:currentUser.email,parentId:null,likes:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-                closeStoryModal();loadStories();
-            }catch(error){err.textContent=error.message}
+                closeStoryModal();
+                await loadStories();
+            }catch(error){
+                console.error('Create story error:',error);
+                if(error.code==='permission-denied')err.textContent='Permission denied. Please check your login status.';
+                else if(error.code==='unavailable')err.textContent='Database is currently unavailable. Please try again later.';
+                else if(error.message.includes('network'))err.textContent='Network error. Please check your connection and try again.';
+                else err.textContent='Failed to create story: '+error.message;
+            }
         }
         
         // Chapter Panel Functions
@@ -298,13 +343,30 @@
         
         async function createChapter(){
             const title=document.getElementById('chapterTitle').value.trim(),content=document.getElementById('chapterContent').value.trim(),err=document.getElementById('chapterFormError');
+            err.textContent='';
             if(!title||!content){err.textContent='Please fill in all fields.';return}
+            if(title.length<3){err.textContent='Chapter title must be at least 3 characters long.';return}
+            if(content.length<50){err.textContent='Chapter content must be at least 50 characters long.';return}
+            if(!currentUser){err.textContent='You must be logged in to create a chapter.';showAuthModal('signup');return}
+            if(!currentStoryId){err.textContent='Story not found. Please refresh the page.';return}
+            if(!parentChapterForNewChapter){err.textContent='Parent chapter not found. Please try again.';return}
             try{
-                const parentChapter=chapters[parentChapterForNewChapter],newNum=parentChapter?parentChapter.number+1:1;
+                const parentChapter=chapters[parentChapterForNewChapter];
+                if(!parentChapter){throw new Error('Parent chapter does not exist.')}
+                const newNum=parentChapter.number+1;
                 await db.collection('stories').doc(currentStoryId).collection('chapters').add({title,content,number:newNum,authorId:currentUser.uid,authorEmail:currentUser.email,parentId:parentChapterForNewChapter,likes:0,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
                 await db.collection('stories').doc(currentStoryId).update({totalChapters:firebase.firestore.FieldValue.increment(1),totalBranches:firebase.firestore.FieldValue.increment(1)});
-                closeChapterPanel();await loadChapters(currentStoryId);render();
-            }catch(error){err.textContent=error.message}
+                closeChapterPanel();
+                await loadChapters(currentStoryId);
+                render();
+            }catch(error){
+                console.error('Create chapter error:',error);
+                if(error.code==='permission-denied')err.textContent='Permission denied. Please check your login status.';
+                else if(error.code==='unavailable')err.textContent='Database is currently unavailable. Please try again later.';
+                else if(error.code==='not-found')err.textContent='Story not found. It may have been deleted.';
+                else if(error.message.includes('network'))err.textContent='Network error. Please check your connection and try again.';
+                else err.textContent='Failed to create chapter: '+error.message;
+            }
         }
         
         // Word count for panel
@@ -319,26 +381,151 @@
         // Esc key handler
         document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isPanelFullscreen)togglePanelFullscreen()});
         
-        async function loadStories(){try{const snap=await db.collection('stories').orderBy('createdAt','desc').get();stories=snap.docs.map(d=>({id:d.id,...d.data()}));render()}catch(e){console.error(e)}}
-        async function loadChapters(storyId){try{const snap=await db.collection('stories').doc(storyId).collection('chapters').get();chapters={};snap.docs.forEach(d=>{chapters[d.id]={id:d.id,...d.data(),branches:[]}});Object.values(chapters).forEach(ch=>{if(ch.parentId&&chapters[ch.parentId])chapters[ch.parentId].branches.push(ch.id)});Object.values(chapters).forEach(ch=>{ch.branches.sort((a,b)=>(chapters[b].likes||0)-(chapters[a].likes||0))})}catch(e){console.error(e)}}
-        async function loadStory(storyId){try{const d=await db.collection('stories').doc(storyId).get();if(d.exists)currentStory={id:d.id,...d.data()}}catch(e){console.error(e)}}
+        async function loadStories(){
+            try{
+                const snap=await db.collection('stories').orderBy('createdAt','desc').get();
+                if(!snap){throw new Error('Failed to retrieve stories from database.')}
+                stories=snap.docs.map(d=>({id:d.id,...d.data()}));
+                render();
+            }catch(e){
+                console.error('Load stories error:',e);
+                stories=[];
+                if(e.code==='permission-denied'){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Permission Denied</h3><p>You do not have permission to view stories. Please log in.</p></div>';
+                }else if(e.code==='unavailable'){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Database Unavailable</h3><p>Unable to connect to the database. Please try again later.</p></div>';
+                }else if(e.message&&e.message.includes('network')){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Network Error</h3><p>Please check your internet connection and try again.</p></div>';
+                }else{
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Error Loading Stories</h3><p>'+e.message+'</p></div>';
+                }
+            }
+        }
+        async function loadChapters(storyId){
+            if(!storyId){console.error('Load chapters error: Story ID is required');return}
+            try{
+                const snap=await db.collection('stories').doc(storyId).collection('chapters').get();
+                if(!snap){throw new Error('Failed to retrieve chapters from database.')}
+                chapters={};
+                snap.docs.forEach(d=>{chapters[d.id]={id:d.id,...d.data(),branches:[]}});
+                Object.values(chapters).forEach(ch=>{if(ch.parentId&&chapters[ch.parentId])chapters[ch.parentId].branches.push(ch.id)});
+                Object.values(chapters).forEach(ch=>{ch.branches.sort((a,b)=>(chapters[b].likes||0)-(chapters[a].likes||0))});
+            }catch(e){
+                console.error('Load chapters error:',e);
+                chapters={};
+                if(e.code==='permission-denied'){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Permission Denied</h3><p>You do not have permission to view this story\'s chapters.</p></div>';
+                }else if(e.code==='not-found'){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Story Not Found</h3><p>This story may have been deleted.</p></div>';
+                }else if(e.code==='unavailable'){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Database Unavailable</h3><p>Unable to connect to the database. Please try again later.</p></div>';
+                }else{
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Error Loading Chapters</h3><p>'+e.message+'</p></div>';
+                }
+            }
+        }
+        async function loadStory(storyId){
+            if(!storyId){console.error('Load story error: Story ID is required');return}
+            try{
+                const d=await db.collection('stories').doc(storyId).get();
+                if(!d){throw new Error('Failed to retrieve story from database.')}
+                if(d.exists){
+                    currentStory={id:d.id,...d.data()};
+                }else{
+                    throw new Error('Story not found.');
+                }
+            }catch(e){
+                console.error('Load story error:',e);
+                currentStory=null;
+                if(e.code==='permission-denied'){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Permission Denied</h3><p>You do not have permission to view this story.</p></div>';
+                }else if(e.code==='not-found'||e.message.includes('not found')){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Story Not Found</h3><p>This story may have been deleted or does not exist.</p></div>';
+                }else if(e.code==='unavailable'){
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Database Unavailable</h3><p>Unable to connect to the database. Please try again later.</p></div>';
+                }else{
+                    document.getElementById('app').innerHTML='<div class="empty-state"><h3>Error Loading Story</h3><p>'+e.message+'</p></div>';
+                }
+            }
+        }
         
         async function navigateTo(page,storyId=null){
-            currentPage=page;currentStoryId=storyId;
-            if(page==='home')await loadStories();
-            else if(page==='reader'&&storyId){await loadStory(storyId);await loadChapters(storyId);const first=Object.values(chapters).find(ch=>!ch.parentId);if(first){currentChapterId=first.id;chapterPath=[first.id]}}
-            render();window.scrollTo({top:0,behavior:'smooth'});
+            try{
+                currentPage=page;currentStoryId=storyId;
+                if(page==='home'){
+                    await loadStories();
+                }else if(page==='reader'&&storyId){
+                    await loadStory(storyId);
+                    await loadChapters(storyId);
+                    const first=Object.values(chapters).find(ch=>!ch.parentId);
+                    if(first){
+                        currentChapterId=first.id;
+                        chapterPath=[first.id];
+                    }else{
+                        throw new Error('No starting chapter found for this story.');
+                    }
+                }else if(page==='reader'&&!storyId){
+                    throw new Error('Story ID is required to view a story.');
+                }
+                render();
+                window.scrollTo({top:0,behavior:'smooth'});
+            }catch(e){
+                console.error('Navigation error:',e);
+                document.getElementById('app').innerHTML='<div class="empty-state"><h3>Navigation Error</h3><p>'+e.message+'</p></div>';
+            }
         }
         
         function navigateToChapter(chapterId){
-            currentChapterId=chapterId;const ch=chapters[chapterId];
-            if(ch&&ch.parentId){const idx=chapterPath.indexOf(ch.parentId);if(idx!==-1)chapterPath=chapterPath.slice(0,idx+1)}
-            if(!chapterPath.includes(chapterId))chapterPath.push(chapterId);
-            render();window.scrollTo({top:0,behavior:'smooth'});
+            try{
+                if(!chapterId){throw new Error('Chapter ID is required.')}
+                if(!chapters[chapterId]){throw new Error('Chapter not found. It may have been deleted.')}
+                currentChapterId=chapterId;
+                const ch=chapters[chapterId];
+                if(ch&&ch.parentId){
+                    const idx=chapterPath.indexOf(ch.parentId);
+                    if(idx!==-1)chapterPath=chapterPath.slice(0,idx+1);
+                }
+                if(!chapterPath.includes(chapterId))chapterPath.push(chapterId);
+                render();
+                window.scrollTo({top:0,behavior:'smooth'});
+            }catch(e){
+                console.error('Navigate to chapter error:',e);
+                document.getElementById('app').innerHTML='<div class="empty-state"><h3>Chapter Navigation Error</h3><p>'+e.message+'</p></div>';
+            }
         }
         
-        function navigateToPathIndex(index){chapterPath=chapterPath.slice(0,index+1);currentChapterId=chapterPath[index];render();window.scrollTo({top:0,behavior:'smooth'})}
-        function getBranchDepth(chapterId){let d=0,c=chapters[chapterId];while(c){d++;if(c.branches&&c.branches.length>0)c=chapters[c.branches[0]];else break}return d}
+        function navigateToPathIndex(index){
+            try{
+                if(index<0||index>=chapterPath.length){throw new Error('Invalid chapter path index.')}
+                if(!chapterPath[index]){throw new Error('Chapter not found in path.')}
+                chapterPath=chapterPath.slice(0,index+1);
+                currentChapterId=chapterPath[index];
+                render();
+                window.scrollTo({top:0,behavior:'smooth'});
+            }catch(e){
+                console.error('Navigate to path index error:',e);
+                document.getElementById('app').innerHTML='<div class="empty-state"><h3>Navigation Error</h3><p>'+e.message+'</p></div>';
+            }
+        }
+        function getBranchDepth(chapterId){
+            try{
+                if(!chapterId){return 0}
+                if(!chapters[chapterId]){console.warn('Chapter not found for depth calculation:',chapterId);return 0}
+                let d=0,c=chapters[chapterId];
+                const visited=new Set();
+                while(c){
+                    if(visited.has(c.id)){console.warn('Circular reference detected in chapter branches');break}
+                    visited.add(c.id);
+                    d++;
+                    if(c.branches&&c.branches.length>0)c=chapters[c.branches[0]];
+                    else break;
+                }
+                return d;
+            }catch(e){
+                console.error('Get branch depth error:',e);
+                return 0;
+            }
+        }
         
         function renderHome(){
             const cards=stories.map(s=>`<div class="story-card" onclick="navigateTo('reader','${s.id}')"><div class="story-card-cover"><svg class="cover-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div class="story-card-body"><div class="story-card-genre">${s.genre||'Fiction'}</div><h3 class="story-card-title">${s.title}</h3><p class="story-card-excerpt">${s.excerpt}</p><div class="story-card-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>${s.totalChapters||0} chapters</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v12"/><path d="M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>${s.totalBranches||0} branches</span></div></div></div>`).join('');
@@ -347,8 +534,11 @@
         }
         
         function renderReader(){
-            if(!currentStory||!currentChapterId||!chapters[currentChapterId])return '<div class="loading">Loading story</div>';
-            const ch=chapters[currentChapterId];
+            try{
+                if(!currentStory){return '<div class="empty-state"><h3>Story Not Found</h3><p>The story you are looking for does not exist.</p></div>'}
+                if(!currentChapterId){return '<div class="empty-state"><h3>No Chapter Selected</h3><p>Please select a chapter to read.</p></div>'}
+                if(!chapters[currentChapterId]){return '<div class="empty-state"><h3>Chapter Not Found</h3><p>This chapter may have been deleted.</p></div>'}
+                const ch=chapters[currentChapterId];
             let breadcrumb='';chapterPath.forEach((pid,i)=>{const pch=chapters[pid];if(!pch)return;const isLast=i===chapterPath.length-1;if(i>0)breadcrumb+='<span class="separator">→</span>';breadcrumb+=isLast?`<span class="current">Ch. ${pch.number}</span>`:`<button onclick="navigateToPathIndex(${i})">Ch. ${pch.number}</button>`});
             let branchesHtml='';
             if(ch.branches&&ch.branches.length>0){
@@ -357,10 +547,14 @@
             }else{
                 branchesHtml=`<div class="story-end"><svg class="story-end-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M12 6v6M9 12h6"/></svg><h3>End of this branch</h3><p>This story path awaits its next chapter.</p><button class="add-chapter-btn" onclick="showChapterPanel('${ch.id}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Continue this story</button></div>`;
             }
-            const content=ch.content.split('\n\n').map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
-            const author=ch.authorEmail?ch.authorEmail.split('@')[0]:'Anonymous';
-            const storyAuthor=currentStory.authorEmail?currentStory.authorEmail.split('@')[0]:'Anonymous';
-            return `<div class="reader-container"><div class="story-header"><h1 class="story-title">${currentStory.title}</h1><p class="story-author">by ${storyAuthor}</p></div><nav class="chapter-path">${breadcrumb}</nav><article class="chapter"><div class="chapter-number">Chapter ${ch.number}</div><h2 class="chapter-title">${ch.title}</h2><p class="chapter-author">written by ${author}</p><div class="chapter-content">${content}</div>${branchesHtml}</article></div>`;
+                const content=ch.content?ch.content.split('\n\n').map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join(''):'<p>No content available.</p>';
+                const author=ch.authorEmail?ch.authorEmail.split('@')[0]:'Anonymous';
+                const storyAuthor=currentStory.authorEmail?currentStory.authorEmail.split('@')[0]:'Anonymous';
+                return `<div class="reader-container"><div class="story-header"><h1 class="story-title">${currentStory.title||'Untitled'}</h1><p class="story-author">by ${storyAuthor}</p></div><nav class="chapter-path">${breadcrumb}</nav><article class="chapter"><div class="chapter-number">Chapter ${ch.number||'?'}</div><h2 class="chapter-title">${ch.title||'Untitled Chapter'}</h2><p class="chapter-author">written by ${author}</p><div class="chapter-content">${content}</div>${branchesHtml}</article></div>`;
+            }catch(e){
+                console.error('Render reader error:',e);
+                return '<div class="empty-state"><h3>Error Displaying Story</h3><p>An error occurred while displaying this story: '+e.message+'</p></div>';
+            }
         }
         
         function render(){document.getElementById('app').innerHTML=currentPage==='home'?renderHome():renderReader()}
